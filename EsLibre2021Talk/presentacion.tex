@@ -68,7 +68,7 @@
   \end{beamercolorbox}
 }
 
-% eye-candy; sintasix más bonita
+% eye-candy; sintaxis más bonita
 \newcommand{\seccion}[1]{\input{./sections/#1}}
 \newcommand{\foo}{\hspace{-2.3pt}$\bullet$ \hspace{5pt}}
 \newcommand{\R}{\mathbb{R}}
@@ -121,7 +121,7 @@
 
 \begin{frame}{Cálculo no tipado}
   \begin{definicion}
-    Los terminos del cálculo $\lambda$ se construyen mediante la expresión:
+    Los términos del cálculo $\lambda$ se construyen mediante la expresión:
     $$A,B ::= x\ |\ (\lambda x.A)\ |\ (AB) .$$
     donde $x$ denota cualquier variable de un conjunto numerable $\mathcal{V}$.
   \end{definicion}
@@ -140,19 +140,19 @@
     $$\overline n = \lambda f.\lambda x. f^n x$$
   \item Operación predecesor:
     $$\operatorname{predecesor} =\lambda n.\lambda f.\lambda x. n (\lambda g.\lambda h. h (g f)) (\lambda u.x) (\lambda u.u). $$
-  \item ¿Se os ocurre como hacer una operación de punto fijo?
+  \item ¿Se os ocurre cómo hacer una operación de punto fijo?
   \end{itemize}
 \end{frame}
 
 
-% \begin{frame}{Reducciónes}
+% \begin{frame}{Reducciones}
 %   \begin{table}[h]
 %     \begin{center}
 %       \begin{tabular}{|l|l|l|}
 %         \hline
 %         Name & Main rule & Equivalence \\
 %         \hline
-%         $\alpha$ & $ (\lambda x. M) =_\alpha \lambda y. M[x/y]$& Yes\\
+%         $\alpha$ & $ (\lambda x. M) =_\alpha \lambda y. M[y/x]$& Yes\\
 %         $\beta$ & $(\lambda x.M)N \to_\beta M[N/x]$& No\\
 %         $\eta$ & ${\displaystyle (\lambda x.Mx) \to_\eta M }$& No\\
 %         \hline
@@ -163,10 +163,10 @@
 % \end{frame}
 
 \section{Cálculo lambda tipado}
-\begin{frame}{¿Por qué querriamos tipos?}
+\begin{frame}{¿Por qué querríamos tipos?}
   \begin{itemize}
-  \item Ya existían como solución a los problemas de Russel.
-  \item Aunque no haya ninguna incosistencia, había partes que no eran agradables.
+  \item Ya existían como solución a los problemas de Russell.
+  \item Aunque no haya ninguna inconsistencia, había partes que no eran agradables.
     \begin{ejemplo}
       Consideramos funciones como conjuntos de parejas ordenadas, contradicción con \emph{axioma de regularidad}. \\
        Nota: No es necesario considerar las funciones como conjuntos de pares ordenados.
@@ -179,26 +179,26 @@
 
 \begin{frame}{Breve Presentación}
   \begin{definicion}
-Los tipos del cálculo $\lambda$ simplemente tipado se contruyen con la BNF:
+Los tipos del cálculo $\lambda$ simplemente tipado se construyen con la BNF:
     $$A,B ::= \iota |\ A\to B .$$
 donde $\iota$ describe un tipo básico.
   \end{definicion}
 \end{frame}
 \begin{frame}
   \begin{definicion}
-Los terminos no depurados de el calculo lambda tipado son:
+Los términos no depurados del cálculo lambda tipado son:
     $$A,B ::= x^t\ |\ AB\ |\ \lambda x^t.A .$$
   \end{definicion}
 
-   Declaramos por $M:t$ que un término $M$ es del tipo $t$. Un contexto de tipificación es un conjunto de supuestos $\Gamma = (x_1:A_1)$, en el que suponemos que cada variable $x_i$ es del tipo $A_i$.
+   Declaramos por $M:t$ que un término $M$ es del tipo $t$. Un contexto de tipificación es un conjunto de supuestos $\Gamma = \{x_1:A_1, \dots, x_n:A_n\}$, en el que suponemos que cada variable $x_i$ es del tipo $A_i$.
 \end{frame}
 
 \begin{frame}
 
-  \begin{definicion}[Typing Rules]\label{def:typing-rules}
+  \begin{definicion}[Reglas de tipado]\label{def:typing-rules}
     \begin{itemize}
-    \item  Variable asumidas son del tipo asumido, $*$ es de tipo 1.
-      $$  (var)\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i=  1,..,n.$$
+    \item Las variables asumidas son del tipo asumido, $*$ es de tipo $1$.
+      $$  (var)\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i = 1, \dots, n.$$
 
     \item Aplicación y abstracción:
       $$(app)\qquad  {\displaystyle \Gamma \vdash M:A\to B\qquad \Gamma \vdash N:A      \over \Gamma \vdash MN:B}.$$
@@ -217,7 +217,7 @@ Los terminos no depurados de el calculo lambda tipado son:
     \begin{center}
       \texttt{a = 4}
     \end{center}
-  \item \emph{Curch style}: Defines un tipo y a partir de el los términos,
+  \item \emph{Church style}: Defines un tipo y a partir de él los términos,
     \begin{center}
       \texttt{int a = 4}
     \end{center}
@@ -228,7 +228,7 @@ Ambos estilos de escritura pueden ser unificados. Un unificador es un par de sus
 
 \begin{frame}{Números naturales}
   Aproximación opuesta. En lugar de existir como resultado, los añadimos como estructura.
-      $$A,B, C ::= ...\ |\ \mathfrak{o}\ |\ S(A)\ |\ I_t(A,B,C).$$
+      $$A,B, C ::= \dots\ |\ \mathfrak{o}\ |\ S(A)\ |\ I_t(A,B,C).$$
 Se podrían hacer los números de Church, sin embargo no tendríamos un tipado correcto. Esta consideración además conecta con los números naturales de Lawvere en teoría de categorías.
 
 \end{frame}
@@ -240,7 +240,7 @@ Se podrían hacer los números de Church, sin embargo no tendríamos un tipado c
   \begin{itemize}
   \item Tipos:
     $$A,B ::= \iota |\ A\to B\ |\ A \times B \ |\ A + B  \ |\ 1\ |\ 0.$$
-  \item Terminos:
+  \item Términos:
     \begin{align*}
       A,B, C ::= x\ &|\ AB\ |\ \lambda x^t.A \ |\ \langle A,B \rangle\ |\ \pi_1A\ |\ \pi_2A\ |\ * \\
                     &|\ \iin_1 A\ |\ \iin_2 A \ |\ \ccase A ; x^{t_1}.B\oo x^{t_2}.C \ |\ \square^t.
@@ -260,16 +260,16 @@ Todas las normas habituales menos tercio excluido. Dadas dos fórmulas $A,B$, no
 \begin{frame}{Sistemas deductivos}
   Podemos ver la lógica como un sistema deductivo (que es un grafo):
   \begin{itemize}
-  \item Las formulas serían los objetos.
-  \item Las reducciones serían las flechas.
+  \item Las fórmulas serían los objetos.
+  \item Las deducciones serían las flechas.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Cálculo lambda tipado como sistema deductivo}
-  Podemos ver la lógica como un sistema deductivo (que es un grafo):
+  Podemos ver el cálculo lambda tipado como un sistema deductivo (que es un grafo):
   \begin{itemize}
   \item Los tipos serían los objetos.
-  \item Los terminos serían las flechas.
+  \item Los términos serían las flechas.
   \end{itemize}  
 \end{frame}
 
@@ -277,20 +277,20 @@ Todas las normas habituales menos tercio excluido. Dadas dos fórmulas $A,B$, no
 
 \begin{frame}{Curry-Howard}
 
-  Existe una biyección de la Lógica proposicional intuicionista y el calculo lambda extendido.
+  Existe una biyección entre la lógica proposicional intuicionista y el cálculo lambda extendido.
 \begin{table}[!h]
 \begin{center}
   \begin{tabular}{|c|c|}
   \hline
   Tipos  & Fórmulas  \\
   \hline
-  tipo $\to$   & Implicación $\to$  \\
+  Tipo $\to$   & Implicación $\to$  \\
   \hline 
-  Tipo 1 & $\top$ \\
-  Tipo producto $\times$ & Conjucción $\land$ \\
+  Tipo $1$ & $\top$ \\
+  Tipo producto $\times$ & Conjunción $\land$ \\
   \hline
-    Tipo 0 & $\bot$ \\
-    Tipo Unión$+$     & Disjucción $\lor$ \\
+    Tipo $0$ & $\bot$ \\
+    Tipo unión $+$     & Disyunción $\lor$ \\
   \hline
 \end{tabular}
 \end{center}
@@ -298,11 +298,11 @@ Todas las normas habituales menos tercio excluido. Dadas dos fórmulas $A,B$, no
   
 \end{frame}
 
-\begin{frame}{Más allá de Curry howard}
+\begin{frame}{Más allá de Curry--Howard}
   \begin{itemize}
-  \item Si incluyeramos tipado dependiente: lógica de primer orden.
-  \item Bijección de Lambek con Categorías Cartesianas Cerradas.
-  \item Bijección de Seely del tipado de Martin-Löf y Categorías Cartesianas Cerradas Locáles. 
+  \item Si incluyéramos tipado dependiente: lógica de primer orden.
+  \item Biyección de Lambek con Categorías Cartesianas Cerradas.
+  \item Biyección de Seely del tipado de Martin-Löf y Categorías Cartesianas Cerradas Locales. 
   \end{itemize}
 \end{frame}
 
@@ -315,18 +315,18 @@ Todas las normas habituales menos tercio excluido. Dadas dos fórmulas $A,B$, no
 \bibitem{SET}
   \textsc{Alama, J. and Korbmacher, J.},\\ \textit{The Lambda Calculus}, \\ The Stanford Encyclopedia of Philosophy (2021).
 \bibitem{Higher}
-\textsc{Lambek, J. and Scott, P. J.},\\ \textit{Introduction to higher-order categorical logic},\\ Cambridge university Press, (1988).
+\textsc{Lambek, J. and Scott, P. J.},\\ \textit{Introduction to higher-order categorical logic},\\ Cambridge University Press, (1988).
 \bibitem{Hindely}
-  \textsc{Hindley, J. R. and Seldin, J. P.},\\ \textit{Lambda-calculus and Combinators, an Introduction},\\ Cambridge university Press, (2008).
-\end{frame}{}
+  \textsc{Hindley, J. R. and Seldin, J. P.},\\ \textit{Lambda-calculus and Combinators, an Introduction},\\ Cambridge University Press, (2008).
+\end{frame}
 \begin{frame}{Bibliografía y para saber más II}
 \bibitem{Seely}
-\textsc{Seely, R. A.},\\ \textit{Locally cartesian closed categories and type theory}.\\ In Mathematical proceedings of the Cambridge philosophical society (Vol. 95, No. 1, pp. 33-48). Cambridge University Press, (1984).
+\textsc{Seely, R. A.},\\ \textit{Locally cartesian closed categories and type theory}.\\ In Mathematical Proceedings of the Cambridge Philosophical Society (Vol. 95, No. 1, pp. 33--48). Cambridge University Press, (1984).
 
 \bibitem{Lectures}
 \textsc{Selinger, P.},\\ \textit{Lecture notes on the lambda calculus},\\  arXiv preprint arXiv:0804.3434, (2008).
 
-\end{frame}{}
+\end{frame}
 
 
 \end{thebibliography}

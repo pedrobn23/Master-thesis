@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-% Masters This 
+% Master's Thesis
 %
 % Thesis template is based on templates by:
 % - Mario Román (https://github.com/mroman42)
@@ -19,7 +19,7 @@
 \documentclass[
 11pt,
 % oneside, % Two side (alternating margins) for binding by default, uncomment to switch to one side
-english, % ngerman for German
+spanish,english, % ngerman for German
 singlespacing, % Single line spacing, alternatives: onehalfspacing or doublespacing
 %draft, % Uncomment to enable draft mode (no pictures, no links, overfull hboxes indicated)
 %nolistspacing, % If the document is onehalfspacing or doublespacing, uncomment this  to set spacing in lists to single
@@ -74,10 +74,8 @@ headsepline, % Uncomment to get a line under the header
 %----------------------------------------------------------------------------------
 %	THESIS INFORMATION AND METADATA
 %----------------------------------------------------------------------------------
-\usepackage[allcolors=myred]{hyperref}
-
 \author{Pedro Bonilla Nadal}
-\newcommand{\miTitulo}{Dependent Typing through Closed Cartesian Categories.\\\xspace}
+\newcommand{\miTitulo}{Dependent Typing through Cartesian Closed Categories.\\\xspace}
 \newcommand{\miNombre}{Pedro Bonilla Nadal\xspace} 
 \newcommand{\miGrado}{Máster en Matemáticas y Aplicaciones}
 \newcommand{\miFacultad}{Facultad de Ciencias}
@@ -86,31 +84,12 @@ headsepline, % Uncomment to get a line under the header
 % mediante el comando `\\\medskip` y una línea en blanco
 \newcommand{\miTutor}{
 Dr. Ángel González Prieto\\ \emph{Universidad Complutense de Madrid}\\ 
-Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\ 
+Dr. Federico Cantero Morán\\ \emph{Universidad Autónoma de Madrid}\\ 
 }
 
 \newcommand{\miCurso}{2020-2021\xspace}
-\newcommand{\misPalabrasClave}{HOTT, McLane}
+\newcommand{\misPalabrasClave}{HoTT, Mac Lane}
 \newcommand{\K}{\mathbb{K}}
-
-
-\hypersetup{pdfinfo={
-            Title={\miTitulo},
-            Author={\miNombre},
-            Director1={Dr. Ángel González Prieto},
-            Ndirectores={1}
-            Tipo={TFM},
-            Curso={\miCurso},
-            MSC={ MSC2020},
-            Palabrasclave={\misPalabrasClave},
-          }
-        }
-
-\AtBeginDocument{
-\hypersetup{pdftitle=\miTitulo} 
-\hypersetup{pdfauthor=\miNombre}
-\hypersetup{pdfkeywords=\misPalabrasClave}
-}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -139,12 +118,31 @@ Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\
 \usepackage{epigraph}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
-\usepackage{soul}
 \usepackage{graphicx}
 \usepackage{mathrsfs}
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{tikz-cd}
+\usepackage{xspace}
+\usepackage{hyperref}
+
+\hypersetup{pdfinfo={
+            Title={\miTitulo},
+            Author={\miNombre},
+            Director1={Dr. Ángel González Prieto},
+            Ndirectores={1},
+            Tipo={TFM},
+            Curso={\miCurso},
+            MSC={MSC2020},
+            Palabrasclave={\misPalabrasClave},
+          }
+        }
+
+\AtBeginDocument{
+\hypersetup{pdftitle=\miTitulo} 
+\hypersetup{pdfauthor=\miNombre}
+\hypersetup{pdfkeywords=\misPalabrasClave}
+}
 
 
 \tikzcdset{arrow style=tikz, diagrams={>=stealth}}
@@ -178,6 +176,9 @@ Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\Int}{\operatorname{Int}}
 \newcommand{\LC}{\lambda\operatorname{-Calc}}
+\newcommand{\Ob}{\operatorname{Ob}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\Nat}{\operatorname{Nat}}
 
 
 \setlength\parindent{0pt}
@@ -186,7 +187,7 @@ Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\
 \begin{document}
 \frontmatter
 
-\includepdf{img/portada2.pdf}
+\includepdf{img/portada.pdf}
 \cleardoublepage
 \include{preliminares/titulo}
 \include{preliminares/declaracion-originalidad}
@@ -199,9 +200,7 @@ Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\
 }
 
 \include{preliminares/introduccion}               
-\begin{otherlanguage}{spanish}
-  \input{preliminares/summary}                    
-\end{otherlanguage}
+\input{preliminares/summary}                    
 
 \mainmatter
 \part{Category Theory}
@@ -218,18 +217,18 @@ Dr.  Federico Cantero Morán\\ \emph{Universidad Aut\'onoma de Madrid}\\
 
 \input{Chapters/Chapter3}
 
-\part{Categorical Perspective of Type theory}
+\part{Categorical Perspective of Type Theory}
 
 \input{Chapters/Chapter4}
 \input{Chapters/Chapter5}
 \newpage
-\input{Chapters/Conclusions}
+% TODO: \input{Chapters/Conclusions} % File Chapters/Conclusions.tex does not exist yet
 
 %\appendix
 %\input{Chapters/apendix1}
 
 
-\input{preliminares/acknowledgements}
+% TODO: \input{preliminares/acknowledgements} % File preliminares/acknowledgements.tex does not exist yet
 
 
 

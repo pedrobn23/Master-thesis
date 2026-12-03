@@ -1,18 +1,18 @@
 
-\chapter{Universality, Adjoints and Closed Cartesian Categories}
+\chapter{Universality, Adjoints, and Cartesian Closed Categories}
 \thispagestyle{empty}
-In this chapter we are going to study universality and adjunctions. Despite a possible apparent difference in their definitions, both have the same use: they are tools that, given an arrow selected in a category, allow us to uniquely select an arrow in another category, generally fulfilling some special property. \\
+In this chapter we are going to study universality and adjunctions. Despite a possible apparent difference in their definitions, both have the same use: they are tools that, given an arrow selected in a category, allow us to uniquely select an arrow in another category, generally fulfilling some special property.
 
-We will start this section with the definition of universality, as well as the statement of the celebrated Yoneda's lemma. Then, we present the concept of adjunction. We will use these concepts to introduce new structures, in particular that of closed Cartesian category.
+We will start this chapter with the definition of universality, as well as the statement of the celebrated Yoneda lemma. Then, we present the concept of adjunction. We will use these concepts to introduce new structures, in particular that of a Cartesian closed category.
 
 
 \section{Universality}
-In this section we present the concept of universality. This concept is behind lots of mathematical properties. Intuitively, universality is an efficient way of expressing a one-to-one correspondence between arrows of different categories. This one-to-one relationship is usually expressed via ''given an arrow  $f$ it exists one and only one  arrow $\overline f$ such that <insert your favorite universal property>''.\\
+In this section we present the concept of universality. This concept is behind lots of mathematical properties. Intuitively, universality is an efficient way of expressing a one-to-one correspondence between arrows of different categories. This one-to-one relationship is usually expressed via ``given an arrow $f$, there exists one and only one arrow $\overline f$ such that $\langle\text{insert your favorite universal property}\rangle$''.
 
-Probably the first contact that any mathematician has with universality is defining a function  $f:\mathbb R \to \mathbb R^2$. It is easy to see that defining such a function is equivalent to define two $g,h: \mathbb R \to \mathbb R$. Furthermore, those $g,h$ are unique for each $f$. This uniqueness is the flavor that attempts to capture the concept of universality. Other examples of unique existence are those that occur in quotient groups or in bases of vector spaces. \\
+Probably the first contact that any mathematician has with universality is defining a function $f: \R \to \R^2$. It is easy to see that defining such a function is equivalent to defining two functions $g, h: \R \to \R$. Furthermore, those $g, h$ are unique for each $f$. This uniqueness is the flavor that the concept of universality attempts to capture. Other examples of unique existence are those that occur in quotient groups or in bases of vector spaces.
 
 \begin{definition}\label{def:univ-arrow}
-  Let $S: D \to C$ be a functor and $c \in Ob(C)$. An \emph{universal arrow}  from $c$ to $S$ is a pair $(d,u)$ with $d\in Ob(D), u:c \to Sd \in Ar(C)$, such that for every $(e,f)$ with $e\in Ob(D)$  and $f:c\to Sd$ there exists an unique $f':r,d\in Ar(D)$ such that $Sf'\circ u = f$.
+  Let $S: D \to C$ be a functor and $c \in \Ob(C)$. A \emph{universal arrow} from $c$ to $S$ is a pair $(d, u)$ with $d \in \Ob(D)$ and $u: c \to Sd \in \Ar(C)$, such that for every $(e, f)$ with $e \in \Ob(D)$ and $f: c \to Se \in \Ar(C)$, there exists a unique $f': d \to e \in \Ar(D)$ such that $Sf' \circ u = f$.
 
 \end{definition}
 In a diagram:
@@ -24,56 +24,56 @@ In a diagram:
   \end{tikzcd}
 \]
 
-Note that an universal arrow $(d,u)$ induces the unique existence of an arrow in $D$, but with interesting properties via it relationship with $S$. Usually, to provide an universal arrow we will only define the functor $S:D\to C$ and the arrow $u:c\to Sd$, letting all other information be deduced from the context.\\
+Note that a universal arrow $(d, u)$ induces the unique existence of an arrow in $D$, but with interesting properties via its relationship with $S$. Usually, to provide a universal arrow we will only define the functor $S: D \to C$ and the arrow $u: c \to Sd$, letting all other information be deduced from the context.
 
 
 
-The idea of universality is often regard via the notion of \emph{universal element}, in the special (and commonplace) case where $S:D\to Set$.
+The idea of universality is often regarded via the notion of \emph{universal element}, in the special (and commonplace) case where $S: D \to \mathbf{Set}$.
 
 \begin{definition}
-  Let $S: D \to Set$, an \emph{universal element}  for $S$ is a pair $(r,e)$ with $r \in Ob(D), e \in   Sr$, such that for every $(d,x)$ with $d\in Ob(D), x\in Sd$, there is an unique arrow $f:r\to d\in D$ such that $(Sf)e = x$. 
+  Let $S: D \to \mathbf{Set}$ be a functor. A \emph{universal element} for $S$ is a pair $(r, e)$ with $r \in \Ob(D)$ and $e \in Sr$, such that for every $(d, x)$ with $d \in \Ob(D)$ and $x \in Sd$, there is a unique arrow $f: r \to d \in \Ar(D)$ such that $(Sf)e = x$.
 \end{definition}
 
 
-Note that having an universal element is a particular case of having an universal arrow. Considering $*$ the set with one point (as a category) an universal element is an universal arrow $*\to H$. This is clearly seen if we consider the diagram:
+Note that having a universal element is a particular case of having a universal arrow. Considering $*$ as the set with one point, a universal element is a universal arrow from $*$ to $S$. This is clearly seen if we consider the diagram:
 % c\arrow[r, "u"] \arrow[rd, "f"]
 \[
   \begin{tikzcd}
-    *\arrow[r, "u"] \arrow[rd, "f", swap] & Sr \arrow[d, "Sf", dashed]& r\arrow[d,"f", dash]\\
+    *\arrow[r, "u"] \arrow[rd, "x", swap] & Sr \arrow[d, "Sf", dashed]& r\arrow[d,"f", dashed]\\
     &Sd& d 
   \end{tikzcd}
 \]
 
-where $*$ is helping us select the elements of $Sd$ and $Se$ to enforce the property.\\
+where $*$ is helping us select the elements of $Sr$ and $Sd$ to enforce the property.
 
-Conversely if $D$ has small homesets, we can consider an universal arrow to be a particular case of an universal element. With the same context as in \ref{def:univ-arrow} $(d,u: c\to Sd)$ is an universal arrow if, and only if, $(d, u\in  \hom_{D}(c, Sd))$ is an universal element.\\
+Conversely, if $C$ has small hom-sets, we can consider a universal arrow to be a particular case of a universal element. With the same context as in Definition~\ref{def:univ-arrow}, $(d, u: c \to Sd)$ is a universal arrow if and only if $(d, u \in \hhom_C(c, Sd))$ is a universal element for $\hhom_C(c, S\cdot)$.
 
-The point of having these such similar definition is to have different interfaces for the concept. While most result can be easily adapted, once we got to the examples is clear when to use each concept. 
+The point of having such similar definitions is to have different interfaces for the concept. While most results can be easily adapted, once we get to the examples it is clear when to use each concept.
 
 \begin{example}\ 
   \begin{itemize}
-  \item Quotient group: This property states that, for any two groups $N\lhd G$ with $\pi: G \to N$ the canonical projection, and any group homomorphism $f:G\to K$ such that $N\subset \ker f$ there exists an unique $\overline f: H \to K$ such that $\overline f  \circ \pi = f$.\\
-    
-    The question now is, how is this a universal property. This is an example of a universal element. Considering the functor $H: Grp\to Set$:
-    $$HG' = \{f:G\to G'\in Ar(Grp) : F(N)=\{0\} \},$$
-    
-    Then, $(G/N, \pi)$ is an universal element for $H$. From this property alone the three isomorphism theorems can be deduced. Therefore, we only have to prove this result to have the full power of these theorems in any context (e.g. Rings, K-Algebra, or Topological spaces).
+  \item Quotient group: This property states that, for any two groups $N \lhd G$ with $\pi: G \to G/N$ the canonical projection, and any group homomorphism $f: G \to K$ such that $N \subset \ker f$, there exists a unique $\overline f: G/N \to K$ such that $\overline f \circ \pi = f$.
 
-  \item Tensor product: Given an right $R$-module $A$ and a left $R$-module $B$ one can consider the tensor product as an abelian group $A\otimes_R B$ and an $R$-biadditive function
-    $$h:A\times B\to A \otimes_R B,$$
-    such that  for every $R$-biadditive $f:A\times B \to G$ it exists an unique $\overline f$ such that $\overline f\circ h=f$. Is easy to follow that tensor product can be reformulated as an universal arrow $\varphi:A\time B \to A\otimes_R B$ from $A\times B$ to the identity functor in the category of $R$-additive groups along with $R$-additive functions.
+    The question now is, how is this a universal property? This is an example of a universal element. Considering the functor $H: \mathbf{Grp} \to \mathbf{Set}$ given by
+    $$HG' = \{f: G \to G' \in \Ar(\mathbf{Grp}) : f(N) = \{0\} \},$$
+    
+    then $(G/N, \pi)$ is a universal element for $H$. From this property alone the three isomorphism theorems can be deduced. Therefore, we only have to prove this result to have the full power of these theorems in any context (e.g., rings, $\K$-algebras, or topological spaces).
+
+  \item Tensor product: Given a right $R$-module $A$ and a left $R$-module $B$, one can consider the tensor product as an abelian group $A \otimes_R B$ and an $R$-biadditive function
+    $$h: A \times B \to A \otimes_R B,$$
+    such that for every $R$-biadditive $f: A \times B \to G$, there exists a unique $\overline f$ such that $\overline f \circ h = f$. It is easy to see that the tensor product can be reformulated as a universal arrow $\varphi: A \times B \to A \otimes_R B$ from $A \times B$ to the identity functor in the category of $R$-additive groups along with $R$-additive functions.
   \end{itemize}
 \end{example}
 
-Dually, we can consider an \emph{universal arrow from $S$ to $c$} or simply universal arrow from $S$:
+Dually, we can consider a \emph{universal arrow from $S$ to $c$}, or simply a universal arrow from $S$:
 \begin{definition}\label{def:univ-arrow2}
-  Let $S: D \to C$ be a functor and $c \in Ob(C)$, an \emph{universal arrow}  from $c$ to $S$ is a pair $(d,u)$ with $d\in Ob(D), u:c \to Sd \in Ar(C)$, such that for every $(e,f)$ with $e\in Ob(D)$  and $f:c\to Sd$ there exists an unique $f':r,d\in Ar(D)$ such that $u\circ Sf' = f$.
+  Let $S: D \to C$ be a functor and $c \in \Ob(C)$. A \emph{universal arrow from $S$ to $c$} is a pair $(e, u)$ with $e \in \Ob(D)$ and $u: Se \to c \in \Ar(C)$, such that for every $(d, f)$ with $d \in \Ob(D)$ and $f: Sd \to c \in \Ar(C)$, there exists a unique $f': d \to e \in \Ar(D)$ such that $u \circ Sf' = f$.
 \end{definition}
 In a diagram:
 
 \[
   \begin{tikzcd}
-    c       & Sd \arrow[swap, l, "f"]\arrow[d, "Sf'", dashed]& d\arrow[d,"f'"]\\
+    c       & Sd \arrow[swap, l, "f"]\arrow[d, "Sf'", dashed]& d\arrow[d,"f'", dashed]\\
     &Se\arrow[lu, "u"]& e 
   \end{tikzcd}
 \]
@@ -81,200 +81,200 @@ In a diagram:
 
 \begin{example}\label{example:prod}\ 
   \begin{itemize}
-  \item In $Set$  we have a particular construction: the product of sets for any two sets $a,b$ along with the projections $\pi_1 a \times b \to a$ and $\pi_2 a \times b \to b$. Then, we can define the functor $\Delta: Set \to Set\times Set$ such that $\Delta c = c\times c$ for every $c\in Ob(Set)$ and $\Delta (f:c\to b): c\times c\to b\times b$ is the elements-wise application of $f$.\\
+  \item In $\mathbf{Set}$ we have a particular construction: the product of sets for any two sets $a, b$ along with the projections $\pi_1: a \times b \to a$ and $\pi_2: a \times b \to b$. Then, we can define the functor $\Delta: \mathbf{Set} \to \mathbf{Set} \times \mathbf{Set}$ such that $\Delta c = (c, c)$ for every $c \in \Ob(\mathbf{Set})$ and $\Delta(f: c \to b) = (f, f): (c, c) \to (b, b)$ is the component-wise application of $f$.
 
-    Then, given any two sets $a,b\in Ob(Sets)$, $u=(\pi_1,\pi_2)$ is an universal arrow from $\Delta$ to $(a,b)$ as
+    Then, given any two sets $a, b \in \Ob(\mathbf{Set})$, $u = (\pi_1, \pi_2)$ is a universal arrow from $\Delta$ to $(a, b)$ (with $e = a \times b$), as
 
     \[
       \begin{tikzcd}
-        (a,b)       & \Delta d=(d,d) \arrow[swap, l, "f"]\arrow[d, "\Delta f'", dashed]& d\arrow[d,"f'"]\\
+        (a,b)       & \Delta d=(d,d) \arrow[swap, l, "f"]\arrow[d, "\Delta f'", dashed]& d\arrow[d,"f'", dashed]\\
         &\Delta e=(e,e)\arrow[lu, "u"]& e 
       \end{tikzcd}
     \]
 
-    This construction is reproducible in, among many others, $Grp, Top$ or Banach Spaces with bounded linear transformation. 
+    This construction is reproducible in, among many others, $\mathbf{Grp}$, $\mathbf{Top}$, or Banach spaces with bounded linear transformations.
   \end{itemize}
 \end{example}
 
 
 Lastly, we will provide a characterization of universality:
 \begin{proposition}\label{Yoneda-proposition}
-  Let $S: D \to C$ be a functor and $u:c\to Sr\in Ar(C)$. Then $u$ is an universal arrow if and, only if, the function $\varphi:\hom_D(r,\cdot)\to \hom(c,S\cdot)$ such that $\varphi(d)(f)= Sf\circ u$ for all $f\in \hom_D(r,d)$ is a natural bijection. Conversely, every natural bijection is uniquely determined by an universal arrow $u:c\to Sr$. 
+  Let $S: D \to C$ be a functor and $u: c \to Sr \in \Ar(C)$. Then $u$ is a universal arrow if and only if the transformation $\varphi: \hhom_D(r, \cdot) \Rightarrow \hhom_C(c, S\cdot)$ such that $\varphi(d)(f) = Sf \circ u$ for all $f \in \hhom_D(r, d)$ is a natural bijection. Conversely, every natural bijection is uniquely determined by a universal arrow $u: c \to Sr$.
 \end{proposition}
 \begin{proof}
-  Let $u$ be universal. Then, $\varphi$ is clearly a bijection. For $\varphi$ to be a natural transformation the diagram 
+  Let $u$ be universal. Then, $\varphi$ is clearly a bijection. For $\varphi$ to be a natural transformation, the diagram
   \[
     \begin{tikzcd}
-      \hom_D(r,d)\arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\varphi(d)} & \hom_C(c,Sd)\arrow{d}{\hom_C(c,Sg)}\\
-      \hom_D(r,d')\arrow{r}{\varphi(d')} & \hom_C(c,Sd')
+      \hhom_D(r,d)\arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\varphi(d)} & \hhom_C(c,Sd)\arrow{d}{\hhom_C(c,Sg)}\\
+      \hhom_D(r,d')\arrow{r}{\varphi(d')} & \hhom_C(c,Sd')
     \end{tikzcd}
   \]
 
-  should commute for all $g\in Ar(D)$. As this is a diagram in the category of sets, we can check the commutativity by checking it element wise. For any $f \in\hom_D(r,d)$:
+  should commute for all $g \in \Ar(D)$. As this is a diagram in the category of sets, we can check the commutativity by checking it element-wise. For any $f \in \hhom_D(r, d)$:
   \[
     \begin{tikzcd}
-      f\arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\varphi(d)} & Sf\circ u \arrow{d}{\hom_C(c,Sg)}\\
+      f\arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\varphi(d)} & Sf\circ u \arrow{d}{\hhom_C(c,Sg)}\\
       g\circ f \arrow{r}{\varphi(d')} & S(g\circ f) \circ u = Sg\circ Sf \circ u
     \end{tikzcd}
   \]
 
-  So the diagram commutes, and $\varphi$ is natural. The bijectivity follows from $u$ being universal.\\
+  So the diagram commutes, and $\varphi$ is natural. The bijectivity follows from $u$ being universal.
 
-  Lets consider now that $\varphi$ is a natural bijection. We will define $u := \varphi(r)(1_r)$ and check that $(r,u)$ is an universal arrow. As $\varphi$ is natural we have that:
+  Let us consider now that $\varphi$ is a natural bijection. We will define $u := \varphi(r)(1_r)$ and check that $(r, u)$ is a universal arrow. As $\varphi$ is natural we have that:
 
   \[
     \begin{tikzcd}
-      \hom_D(r,r)\arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\varphi(r)} & \hom_C(r,Sr)\arrow{d}{\hom_C(r,Sg)}\\
-      \hom_D(r,d)\arrow{r}{\varphi(d)} & \hom_C(r,Sd)
+      \hhom_D(r,r)\arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\varphi(r)} & \hhom_C(c,Sr)\arrow{d}{\hhom_C(c,Sg)}\\
+      \hhom_D(r,d)\arrow{r}{\varphi(d)} & \hhom_C(c,Sd)
     \end{tikzcd}
   \]
 
-  Writing the diagram for the element $1_r\in\hom_D(r,r)$ and any $d\in Ob(D), g:r\to d\in \hom_D(r,d)$:
+  Writing the diagram for the element $1_r \in \hhom_D(r, r)$ and any $d \in \Ob(D)$ and $g: r \to d \in \hhom_D(r, d)$:
 
   \[
     \begin{tikzcd}
-      1_r \arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\varphi(r)} & u \arrow{d}{\hom_C(r,Sg)}\\
+      1_r \arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\varphi(r)} & u \arrow{d}{\hhom_C(c,Sg)}\\
       g\arrow{r}{\varphi(d)} & \varphi(d)(g)= Sg\circ u
     \end{tikzcd}
   \]
 
-  and since $\varphi$ is a bijection, for every $f\in \hom_C(r,Sd)$ there is an unique function $f' = \varphi(d)^{-1}(f)$ such that $Sf'\circ u = f$, thus being $u$ universal.
+  and since $\varphi$ is a bijection, for every $f \in \hhom_C(c, Sd)$ there is a unique arrow $f' = \varphi(d)^{-1}(f)$ such that $Sf' \circ u = f$, so $u$ is universal.
 
 \end{proof}
 
-This proposition, sometimes called Yoneda's proposition \cite[p. 81]{mac2013categories}, is of capital importance. Later on this chapter, we will study \emph{adjunctions} and this proposition will enable us to fully understand the relationship between adjunctions and universality. From result there is a definition that arises:
+This proposition, sometimes called Yoneda's proposition \cite[p. 81]{mac2013categories}, is of capital importance. Later in this chapter, we will study \emph{adjunctions}, and this proposition will enable us to fully understand the relationship between adjunctions and universality. From this result, the following definition arises:
 
 \begin{definition}
-  Let $D$ be a category with small home-sets and let $F:D\to C$ be a functor. A representation of a functor $K:D\to Set$ is a pair $(r,\varphi)$ with $r \in Ob(D)$ and $ \varphi$ a natural isomorphism  such that
-  $$D(r,\cdot) \equiv_{\varphi} F\cdot.$$
+  Let $D$ be a category with small hom-sets. A representation of a functor $K: D \to \mathbf{Set}$ is a pair $(r, \varphi)$ with $r \in \Ob(D)$ and $\varphi$ a natural isomorphism such that
+  $$\hhom_D(r, \cdot) \cong_{\varphi} K.$$
   A functor is said to be \emph{representable} whenever it has a representation.
 \end{definition}
 
-Note that therefore a universal arrow induces a natural isomorphism $D(r,d)\equiv C(c,Sd)$ and this induces a representation of the functor $C(c,S\cdot): D\to Set$, being these three equivalent.
+Note that therefore a universal arrow induces a natural isomorphism $\hhom_D(r, d) \cong \hhom_C(c, Sd)$, and this induces a representation of the functor $\hhom_C(c, S\cdot): D \to \mathbf{Set}$, making these three notions equivalent.
 
 \subsection{Yoneda's lemma}
-This subsection  deals with Yoneda's Lemma. Mac Lane\cite{mac2013categories} assures the lemma first appeared in his private communication with Yoneda in 1954. With time, this result has became one of the most relevant one in Category Spaces. We will start by providing some intuition to it, followed by it proof and some use cases.\\
+This subsection deals with Yoneda's lemma. Mac Lane~\cite{mac2013categories} notes that the lemma first appeared in his private communication with Yoneda in 1954. With time, this result has become one of the most relevant in category theory. We will start by providing some intuition for it, followed by its proof and some use cases.
 
 
-This results is due to Japanese professor Nobuo Yoneda. We know about Yoneda's life thanks to the elegy that was written by Yoshiki Kinoshita\cite{YonedaLife}. Yoneda was born in Japan in 1930, and received his doctorate in mathematics from Tokyo University in 1952. He was a reviewer for international mathematical journals. In addition to his contributions to the field of mathematics, he also devoted his research to computer science.\\
+This result is due to the Japanese professor Nobuo Yoneda. We know about Yoneda's life thanks to the elegy that was written by Yoshiki Kinoshita~\cite{YonedaLife}. Yoneda was born in Japan in 1930, and received his doctorate in mathematics from Tokyo University in 1952. He was a reviewer for international mathematical journals. In addition to his contributions to the field of mathematics, he also devoted his research to computer science.
 
 
-The idea behind the Yoneda lemma can be arid at first, if one does not have a prior understanding of what the purpose and usefulness of this lemma is. In order to illustrate this idea we will introduce a (simplified) definition of Moduli Spaces, so that we have a geometric understanding of Yoneda's Lemma.\\
+The idea behind the Yoneda lemma can be arid at first, if one does not have a prior understanding of what the purpose and usefulness of this lemma are. In order to illustrate this idea we will introduce a (simplified) definition of moduli spaces, so that we have a geometric understanding of Yoneda's lemma.
 
-The idea behind (some) Moduli spaces is to classify algebraic curves up to isomorphisms. In addition, Moduli spaces allow us to control complex mathematical objects (such as a quotient space of unknown objects) by simpler objects or objects with better properties (such as a concrete variety). A canonical example of this type of classification is:  
+The idea behind (some) moduli spaces is to classify algebraic curves up to isomorphism. In addition, moduli spaces allow us to control complex mathematical objects (such as a quotient space of unknown objects) by simpler objects or objects with better properties (such as a concrete variety). A canonical example of this type of classification is:
 \begin{align*}
-  \{\text{Vector spaces of finite dimension}\}/\text{isomorphism } &\cong \N\\
-  [V] &\to dim V.
+  \{\text{Vector spaces of finite dimension}\}/\text{isomorphism} &\cong \N\\
+  [V] &\mapsto \dim V.
 \end{align*}
-Where a complex object can be classified by another object of which we know more properties. We can start by defining:  
-$$\mathcal{M} = \{\text{smooth complex non singular curves} \}/\text{isomorphism}$$
+Here, a complex object can be classified by another object of which we know more properties. We can start by defining:
+$$\mathcal{M} = \{\text{smooth complex non-singular curves}\}/\text{isomorphism}.$$
 
-Further on when we talk about curves we will refer to smooth complex non singular curves. Note that if two curves are isomorphic then they have the same genus. Therefore the function 
+From now on, when we talk about curves we will refer to smooth complex non-singular curves. Note that if two curves are isomorphic then they have the same genus. Therefore, the function
 \begin{align*}
-  \gamma: \mathcal{M} &\mapsto \N\\
-  \displaystyle  [V]&\mapsto \text{genus of V} 
+  \gamma: \mathcal{M} &\to \N\\
+  [V] &\mapsto \text{genus of } V
 \end{align*}
 
-is well defined and we can define $\mathcal{M}_g = \gamma^{-1}(g)$. An interesting classification of $\mathcal{M}_g$ is given when we consider that for every $g$ there exists a closed, connected, non-singular variety $U_g$ and a family $\{C_t : t \in U_g}$ such that a curve of genus $g$ will be a fibration of $C_t$.  Moreover there is a variety $M_g$ and a subjective morphism $\varphi: U_g \to M_g$ such that $\varphi(t_1)=\varphi(t_2)$ if $C_{t_1} \equiv C_{t_2}$. Therefore we are classifying the equivalence classes of $\mathcal{M}_g$ by points of the variety $M_g$ (thus generating a Moduli problem).\\
+is well-defined, and we can define $\mathcal{M}_g = \gamma^{-1}(g)$. An interesting classification of $\mathcal{M}_g$ is given when we consider that for every $g$ there exists a closed, connected, non-singular variety $U_g$ and a family $\{C_t : t \in U_g\}$ such that a curve of genus $g$ will be a fiber of $C_t$. Moreover, there is a variety $M_g$ and a surjective morphism $\varphi: U_g \to M_g$ such that $\varphi(t_1) = \varphi(t_2)$ if $C_{t_1} \cong C_{t_2}$. Therefore, we are classifying the equivalence classes of $\mathcal{M}_g$ by points of the variety $M_g$ (thus generating a moduli problem).
 
-Similarly to this two example, with the Yoneda lemma we will have a functor $F:D\to Set$ and one representation of this functor. We will classify the natural transformation of these functors by the set in the image of $F$! Interestingly enough, there will be applications where the complex object is not the space of naturals transformations, but the images of $F$ (see \ref{Cayleys} for an example). Lets proceed to enunciate and proof the result.
+Similarly to these two examples, with the Yoneda lemma we will have a functor $F: D \to \mathbf{Set}$ and one representation of this functor. We will classify the natural transformations between these functors by the set in the image of $F$! Interestingly enough, there will be applications where the complex object is not the space of natural transformations, but the images of $F$ (see Proposition~\ref{Cayleys} for an example). Let us proceed to state and prove the result.
 
 \begin{theorem}\cite[Section 3.2]{mac2013categories}
-  Let $D$ be a category with small home-sets, $K:D\to Set$ be a functor, and $r\in Ob(D)$. Then there is a bijection
+  Let $D$ be a category with small hom-sets, $K: D \to \mathbf{Set}$ be a functor, and $r \in \Ob(D)$. Then there is a bijection
   \begin{align*}
-    \tau:Nat(\hom_D(r,\cdot), K\cdot) &\equiv Kr\\
-    \tau(\alpha:\hom_D(r,\cdot)\to K\cdot)& = \alpha(r)(1_r)
+    \tau: \Nat(\hhom_D(r, \cdot), K) &\cong Kr\\
+    \tau(\alpha: \hhom_D(r, \cdot) \Rightarrow K) &= \alpha(r)(1_r),
   \end{align*}
-  Where $\tau$ is natural in $K$(as an object of $Set^{D}$) and in $r$.
+  where $\tau$ is natural in $K$ (as an object of $\mathbf{Set}^{D}$) and in $r$.
 \end{theorem}
 \begin{proof}
-  As $\alpha$ is a natural transformation we have that, for every $g:r\to d\in Ar(D)$: 
+  As $\alpha$ is a natural transformation, we have that, for every $g: r \to d \in \Ar(D)$:
   \[
     \begin{tikzcd}
-      \hom_D(r,r)\arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\alpha(r)} & Kr\arrow{d}{Kg}\\
-      \hom_D(r,d)\arrow{r}{\alpha(d)} & Kd
+      \hhom_D(r,r)\arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\alpha(r)} & Kr\arrow{d}{Kg}\\
+      \hhom_D(r,d)\arrow{r}{\alpha(d)} & Kd
     \end{tikzcd}
   \]
-  Writing $\alpha(r)(1_r) = u$ we have that:
+  Writing $\alpha(r)(1_r) = u$, we have that:
   \[
     \begin{tikzcd}
-      1_r\arrow[swap]{d}{\hom_D(r,g)}\arrow{r}{\alpha(r)} & u\arrow{d}{Kg}\\
-      g\circ 1_r = g\arrow{r}{\alpha(d)} & \alpha(d)(g)=Kg\circ u
+      1_r\arrow[swap]{d}{\hhom_D(r,g)}\arrow{r}{\alpha(r)} & u\arrow{d}{Kg}\\
+      g\circ 1_r = g\arrow{r}{\alpha(d)} & \alpha(d)(g)=(Kg)(u)
     \end{tikzcd}
   \]
 
-  Therefore every natural transformation is uniquely identified by the value of $u$, therefore $\tau$ is injective. Moreover, for every $u$ in $Kr$, we can define a natural transformation following the previous diagram, therefore, $\tau$ is bijective.\\
+  Therefore, every natural transformation is uniquely determined by the value of $u$, so $\tau$ is injective. Moreover, for every $u$ in $Kr$, we can define a natural transformation following the previous diagram, so $\tau$ is bijective.
 
-  To see that $\tau$ we is natural we have to consider for which functor it is natural. Consider the functor \emph{evaluation} $E: Set^D\times D$ that maps each $(F,c)\to Fc$, and the functor $N:Set^D\times D\to Nat(\hom_D(r,\cdot),K)$ the set of natural transformations. Finally, $\tau:N\to E$ is a natural transformation.
+  To see that $\tau$ is natural, we have to consider for which functors it is natural. Consider the \emph{evaluation} functor $E: \mathbf{Set}^D \times D \to \mathbf{Set}$ that maps each $(K, r) \mapsto Kr$, and the functor $N: \mathbf{Set}^D \times D \to \mathbf{Set}$ mapping $(K, r) \mapsto \Nat(\hhom_D(r, \cdot), K)$, the set of natural transformations. Finally, $\tau: N \Rightarrow E$ is a natural transformation.
 \end{proof}
 \begin{remark}
-  The existence of an evaluation will be revisited when we consider \emph{closed Cartesian categories} in  \ref{subsect:CCC}. This categories (in general, closed categories) will generalized the idea of a category having an exponential object suitable for evaluation. In this case, we are inadvertently using that $Cat$ is a closed Cartesian category.
+  The existence of an evaluation will be revisited when we consider \emph{Cartesian closed categories} in Section~\ref{subsect:CCC}. These categories (in general, closed categories) generalize the idea of a category having an exponential object suitable for evaluation. In this case, we are inadvertently using that $\mathbf{Cat}$ is a Cartesian closed category.
 \end{remark}
 
-The first functor that we will want to apply this result is to the $\hom_{\cdot}$ functor. But this functor is a bifunctor, so to get the full result of this lemma applied to the full bifunctor we may restate this lemma to contravariant functors.
+The first functor to which we will apply this result is the $\hhom$ functor. But this functor is a bifunctor, so to get the full result of this lemma applied to the full bifunctor we may restate this lemma for contravariant functors.
 
 \begin{corollary}
-  Let $D$ be a category with small home-sets, $F:D\to Set$ be a contravariant functor, and $r\in Ob(D)$. Then there is a bijection
+  Let $D$ be a category with small hom-sets, $F: D \to \mathbf{Set}$ be a contravariant functor, and $r \in \Ob(D)$. Then there is a bijection
   \begin{align*}
-    \tau:Nat(\hom_D(\cdot,r), F\cdot) &\equiv Fr\\
-    \tau(\alpha:\hom_D(\cdot,r)\to F\cdot)& = \alpha(r)(1_r)
+    \tau: \Nat(\hhom_D(\cdot, r), F) &\cong Fr\\
+    \tau(\alpha: \hhom_D(\cdot, r) \Rightarrow F) &= \alpha(r)(1_r),
   \end{align*}
   
-  Where $\tau$ is natural in $K$(as an object of $Set^{D}$) and in $r$.
+  where $\tau$ is natural in $F$ (as an object of $\mathbf{Set}^{D^{\mathrm{op}}}$) and in $r$.
 \end{corollary}
 \begin{proof}
-  We seek to use the Yoneda lemma in the functor $F':D^{op}\to Set$ induced by $F$. Then we have that: 
+  We seek to use the Yoneda lemma on the functor $F': D^{\mathrm{op}} \to \mathbf{Set}$ induced by $F$. Then we have that:
   \begin{align*}
-    \tau:Nat(\hom_{D^{op}}(r,\cdot), F'\cdot) &\equiv F'r\\
-    \tau(\alpha:\hom_{D^{op}}(r,\cdot)\to F'\cdot)& = \alpha(r)(1_r)
+    \tau: \Nat(\hhom_{D^{\mathrm{op}}}(r, \cdot), F') &\cong F'r\\
+    \tau(\alpha: \hhom_{D^{\mathrm{op}}}(r, \cdot) \Rightarrow F') &= \alpha(r)(1_r).
   \end{align*}
 
-  Taking into account that $F_{|Ob(D)}=F'_{|Ob(D^{op})}$, and that 
-  $\hom_{D^{op}}(r,\cdot) = \hom_D(\cdot,r)$ we have the result.
+  Taking into account that $F|_{\Ob(D)} = F'|_{\Ob(D^{\mathrm{op}})}$ and that
+  $\hhom_{D^{\mathrm{op}}}(r, \cdot) = \hhom_D(\cdot, r)$, we have the result.
 \end{proof}
 
-As we have seen, the Yoneda lemma is a direct generalization of the moduli problem. In the same vein, Yoneda's lemma is the generalisation of other problems/theorems in mathematics, most notably Cayley's lemma. It states:
+As we have seen, the Yoneda lemma is a direct generalization of the moduli problem. In the same vein, Yoneda's lemma is the generalization of other problems/theorems in mathematics, most notably Cayley's theorem. It states:
 \begin{proposition} \label{Cayleys}
   Any group is isomorphic to a subgroup of a symmetric group.
 \end{proposition}
 
-To understand this, take a groups $G$ seen as a single-object category, and name that object $e$. Then, the functor $\hom_G(e, \cdot): G \to Set$ can be seen as a group action \ref{group-action}. Then the Yoneda lemma states that:
+To understand this, take a group $G$ seen as a single-object category, and name that object $e$. Then, the functor $\hhom_G(e, \cdot): G \to \mathbf{Set}$ can be seen as a group action (see Example~\ref{group-action}). Then the Yoneda lemma states that:
 
-$$Nat(\hom_G(e,\cdot), Hom_G(e,\cdot)) \equiv_\varphi Hom_G(e,e).$$
+$$\Nat(\hhom_G(e, \cdot), \hhom_G(e, \cdot)) \cong_{\varphi} \hhom_G(e, e).$$
 
 Translating this result to group theory:
 \begin{itemize}
-\item Remember that $Hom_G(e,e)$ is the group $G$.
-\item Every natural transformation is a equivariant map between G-sets.
-\item This equivariant maps, forms an endormophism group under composition, being a subgroup of the group of permutations.
-\item This natural isomorphism $\varphi$ define a group isomorphism.
+\item Remember that $\hhom_G(e, e)$ is the group $G$.
+\item Every natural transformation is an equivariant map between $G$-sets.
+\item These equivariant maps form an endomorphism group under composition, which is a subgroup of the group of permutations.
+\item This natural isomorphism $\varphi$ defines a group isomorphism.
 \end{itemize}
 
-So we have the isomorphism of groups that is stated in Cayley's Theorem.\\
+So we have the isomorphism of groups that is stated in Cayley's theorem.
 
 
 
-We continue our exploration of Yoneda lemma by defining the \emph{Yoneda Embedding}. For that we define the contravariant functor $h_a = \hom_C(\cdot, a)$. Then the contravariant Yoneda lemma tell us that:
-$$Nat(h_a,h_b) \equiv_{\tau_a} \hom(a,b).$$
+We continue our exploration of the Yoneda lemma by defining the \emph{Yoneda embedding}. For that we define the contravariant functor $h_a = \hhom_C(\cdot, a)$. Then the contravariant Yoneda lemma tells us that:
+$$\Nat(h_a, h_b) \cong_{\tau_a} \hhom_C(a, b).$$
 
-We then can define a fully faithfuls embedding $\upsilon: C \to Set^{C^{op}}$ such that 
+We then can define a fully faithful embedding $\upsilon: C \to \mathbf{Set}^{C^{\mathrm{op}}}$ such that
 \begin{align*}
-  \upsilon a  &= \hom_C(A, \cdot)\qquad \forall a \in Ob(C), \\
-  \upsilon f &= \tau_a^{-1} (f)\qquad\qquad \forall f:b\to a\in Ar(C).
+  \upsilon a &= \hhom_C(\cdot, a) \qquad \forall a \in \Ob(C), \\
+  \upsilon f &= \tau_a^{-1}(f) \qquad\qquad \forall f: a \to b \in \Ar(C).
 \end{align*}
 
-This functor allows us to view the category $C$ as a subcategory of the category of contravariant functors from $C$ to $Set$, which will be useful for determining "heritable" properties in $C$.
+This functor allows us to view the category $C$ as a subcategory of the category of contravariant functors from $C$ to $\mathbf{Set}$, which will be useful for determining ``heritable'' properties in $C$.
 \subsection{Properties expressed in terms of universality}
 
-After the examples given, we define a few constructions that are commonplace in Maths. We will outline the notions of limit, pullback and product, and the dual notions of colimit, pushout and coproduct.\\
+After the examples given, we define a few constructions that are commonplace in mathematics. We will outline the notions of limit, pullback, and product, and the dual notions of colimit, pushout, and coproduct.
 
-The notions of product and pullback can be seen as particular cases of the notion of limit. To define limit we will introduce the concept of co-cone and the diagonal functor. \\
+The notions of product and pullback can be seen as particular cases of the notion of limit. To define limit we will introduce the concept of co-cone and the diagonal functor.
 
 \begin{definition}\label{daigon-alley}
-  Let $C,J$ be categories. We can define the functor $\Delta_J: C \to C^J$ that maps $c$ to the functor from $J$ to $C$ that is constantly $c$, and maps every arrow to the identity $1_c$. 
+  Let $C, J$ be categories. We can define the functor $\Delta_J: C \to C^J$ that maps $c$ to the functor from $J$ to $C$ that is constantly $c$, and maps every arrow to the identity $1_c$.
 \end{definition}
 
-Whenever possible we will write only $\Delta$, and let the information of the category be deduced from context. $J$ is usually small and often finite. We can now consider a natural transformation $\tau: F \to \Delta c$. This can be represented as in the following diagram:
+Whenever possible we will write only $\Delta$, and let the information of the category be deduced from context. $J$ is usually small and often finite. We can now consider a natural transformation $\tau: F \Rightarrow \Delta c$. This can be represented as in the following diagram:
 \[
   \begin{tikzcd}
     Fx_j\arrow[swap]{dr}{\tau x_j}\arrow{rr}{F g} &
@@ -283,7 +283,7 @@ Whenever possible we will write only $\Delta$, and let the information of the ca
   \end{tikzcd}
 \]
 
-commutes for every $g:x_j\to x_k\in Ar(j)$, for that reason, such natural transformation is usually called a co-cone. The dual notion is called cone and  is represented as:
+which commutes for every $g: x_j \to x_k \in \Ar(J)$. For that reason, such a natural transformation is usually called a co-cone. The dual notion is called a cone and is represented as:
 \[
   \begin{tikzcd}
     Fx_j\arrow{rr}{F g}&
@@ -293,19 +293,19 @@ commutes for every $g:x_j\to x_k\in Ar(j)$, for that reason, such natural transf
 \]
 
 
-We can now define the concepts of limit and colimit. We introduce first the concept of colimit. This definition is that of an universal arrow, only in a category of functors. Following this definition, we will define the limit as its dual concept.
+We can now define the concepts of limit and colimit. We introduce first the concept of colimit. This definition is that of a universal arrow, only in a category of functors. Following this definition, we will define the limit as its dual concept.
 \begin{definition}
-  A colimit is an object $r\in Ob(C)$ together with an universal arrow $u:F\to \Delta r \in Ar(C^J)$. The colimit is denoted by $$\lim_{\leftarrow} F = r = \colim F.$$
+  A colimit is an object $r \in \Ob(C)$ together with a universal arrow $u: F \Rightarrow \Delta r \in \Ar(C^J)$. The colimit is denoted by $$\lim_{\rightarrow} F = r = \colim F.$$
 \end{definition}
 
-The notation $\lim_{\leftarrow}$ is intuitive: in the colimit we have arrows to $F$. To represent this as a diagram, we have a co-cone $u\to \colim F$ such that for every other co-cone $\tau \to s$, it exist an unique $f$ such that the following commutes for every $x_j,x_k\in Ob(C)$:
+The notation $\lim_{\rightarrow}$ is intuitive: in the colimit we have arrows from $F$. To represent this as a diagram, we have a co-cone $u: F \Rightarrow \Delta(\colim F)$ such that for every other co-cone $\tau: F \Rightarrow \Delta l$, there exists a unique $f: \colim F \to l$ such that the following commutes for every $x_j, x_k \in \Ob(J)$:
 
 \[
   \begin{tikzcd}
     {} & l& & \\
     & \colim F   \arrow[dashed]{u}[description]{f} \\
-    x_j \arrow{ur}{u x_j} \arrow[bend left]{uur}{\tau x_j}\arrow[swap]{rr}{Fg} & & 
-    x_k \arrow[swap]{dr}{u x_k}\arrow[bend right,swap]{uul}{\tau x_k}\\
+    Fx_j \arrow{ur}{u x_j} \arrow[bend left]{uur}{\tau x_j}\arrow[swap]{rr}{Fg} & & 
+    Fx_k \arrow[swap]{ul}{u x_k}\arrow[bend right,swap]{uul}{\tau x_k}\\
   \end{tikzcd}
 \]
 
@@ -314,7 +314,7 @@ Now, thanks to the duality of categories, we can define what a limit is in a ver
 
 \begin{definition}
   A limit is the dual concept of a colimit. It is denoted as
-  $$\lim_{\rightarrow} F = r = \lim F.$$
+  $$\lim_{\leftarrow} F = r = \lim F.$$
 \end{definition}
 
 A limit is represented by the following diagram:
@@ -322,55 +322,55 @@ A limit is represented by the following diagram:
   \begin{tikzcd}
     {} & l
     \arrow[bend right,swap]{ddl}{\tau x_j}
-    \arrow[bend left]{ddr}{\tau x_j} \arrow[dashed]{d}[description]{f}& & \\
+    \arrow[bend left]{ddr}{\tau x_k} \arrow[dashed]{d}[description]{f}& & \\
     & \lim F \arrow{dr}{u x_k} \arrow{dl}[swap]{u x_j} \\
-    x_j \arrow[swap]{rr}{Fg} & & 
-    x_k \\
+    Fx_j \arrow[swap]{rr}{Fg} & & 
+    Fx_k \\
   \end{tikzcd}
 \]
 
-Analogously as in the colimit notation, in the limit we have arrows from $F$, and thus the notation $\lim_{\rightarrow}$. Let focus for a while now in the notion of limit, in particular of two of its specials cases: the product and the pullback. From these cases we are going to provide most examples. \\
+Analogously to the colimit notation, in the limit we have arrows into $F$, and thus the notation $\lim_{\leftarrow}$. Let us focus for a while now on the notion of limit, in particular on two of its special cases: the product and the pullback. From these cases we are going to provide most examples.
 
-We have already talked about the product of categories. The product is a limit where $J$ is the 2-element discrete category, that is, where every functor $F:J\to C$ is merely choosing to object of $C$. 
+We have already talked about the product of categories. The product is a limit where $J$ is the 2-element discrete category, that is, where every functor $F: J \to C$ is merely choosing two objects of $C$.
 
 \begin{definition}\label{prod-univ}
-  Let $C$ be a category, $J=\{0,1\}$ be the discrete category with two elements. The product $c_1\times c_2$ of two elements $c_0,c_1\in Ob(C)$ is the limit of the functor $F:J\to C$ such that $F0 = c_0, F1= c_1$.
+  Let $C$ be a category, and let $J = \{1, 2\}$ be the discrete category with two elements. The product $c_1 \times c_2$ of two objects $c_1, c_2 \in \Ob(C)$ is the limit of the functor $F: J \to C$ such that $F1 = c_1$ and $F2 = c_2$.
 \end{definition}
 
-This construction means that providing an arrow to $c_0,c_1$ determines an unique arrow to $c_0\times c_1$ and vice versa by composition with $\pi_i$. In this case, the arrows $u0, u1$ are usually called \emph{projections} and denoted by $\pi_0, \pi_1$. The notation is due to the product being a generalization of the Cartesian product in the category $Set$. It is also sometimes note with $c_0 \Pi c_1$ with $\Pi$ being standard for the sequence product. Some examples of product object in categories are:
+This construction means that providing arrows to $c_1, c_2$ determines a unique arrow to $c_1 \times c_2$ and vice versa by composition with $\pi_i$. In this case, the arrows $u1, u2$ are usually called \emph{projections} and denoted by $\pi_1, \pi_2$. The notation is due to the product being a generalization of the Cartesian product in the category $\mathbf{Set}$. It is also sometimes denoted by $c_1 \Pi c_2$, with $\Pi$ being standard for the sequence product. Some examples of product objects in categories are:
 \begin{example}\ 
   \begin{itemize}
-  \item Products from Example \ref{example:prod}.
-  \item In Haskell, considering two integer types \texttt{A} and \texttt{B}, we can consider the duple type \texttt{(A,B)} that is the product, along with projections \texttt{fst} and \texttt{snd} to be a product. We can fairly easily check that, for any other integer type \texttt{C} and any morphism \texttt{f: C$\to$ (A,B)} it exist a unique \texttt{g} and \texttt{h} such that:
+  \item Products from Example~\ref{example:prod}.
+  \item In Haskell, considering two integer types \texttt{A} and \texttt{B}, we can consider the pair type \texttt{(A,B)} that is the product, along with projections \texttt{fst} and \texttt{snd}. We can fairly easily check that, for any other integer type \texttt{C} and any morphism \texttt{f: C $\to$ (A,B)}, there exist unique \texttt{g} and \texttt{h} such that:
     \[
       \begin{tikzcd}
         {} & C \arrow[bend right,swap,dashed]{dl}{g}
         \arrow[bend left,dashed]{dr}{h} \arrow{d}[description]{f}& & \\
-        A  &(A,B) \arrow{l}[swap]{fst} \arrow{r}{snd} & 
+        A  &(A,B) \arrow{l}[swap]{\texttt{fst}} \arrow{r}{\texttt{snd}} & 
         B \\
       \end{tikzcd}
     \]
-    Note that we have requested \texttt{A} and \texttt{B} to be integer types. Quite surprisingly, this construction can not be generalized in Haskell to provide a product type for every object\cite{wiki:hask}. This will provide in the future a palpable difference between our theoretical $\lambda$-calculus, and its applicable version,  Haskell.\\
+    Note that we have requested \texttt{A} and \texttt{B} to be integer types. Quite surprisingly, this construction cannot be generalized in Haskell to provide a product type for every object~\cite{wiki:hask}. This will provide in the future a palpable difference between our theoretical $\lambda$-calculus and its applicable version, Haskell.
 
-    This troubles arise from of implementation details of bottom values. Why have not anyone fix this? Well, when functions have to terminate and only finite values are considered this problems does not Arise. This condition is fairly acceptable in any engineering scenario. 
+    These troubles arise from implementation details of bottom values. Why has no one fixed this? Well, when functions have to terminate and only finite values are considered, these problems do not arise. This condition is fairly acceptable in any engineering scenario.
   \end{itemize}
 \end{example}
 
-Analogously, we can define the coproduct, on which instead of defining an arrow to $c_0, c_1$, we define an object \emph{from} $c_0,c_1$. 
+Analogously, we can define the coproduct, in which instead of defining arrows to $c_1, c_2$, we define arrows \emph{from} $c_1, c_2$.
 \begin{definition}
-  The coproduct is the dual definition of the product. It is denoted by $c_0 \sqcup c_1$.
+  The coproduct is the dual definition of the product. It is denoted by $c_1 \sqcup c_2$.
 \end{definition}
 In this notation $\sqcup$ denotes an inverted $\Pi$, with the meaning of being the dual notion of the product.
 \begin{example}\ \label{example:mitchell}
   \begin{itemize}
-  \item In the category $Ab$ of Abelian Group and morphism, finite products and coproducts are equivalent. This equivalence also happens in others categories, such as $R$-Modules for a ring $R$ or vector spaces. This has a underlying idea of a type of category that relates this constructions: This are all \emph{Abelian Categories}, as in \cite[Section 5.5]{rotman2008introduction}.\\
+  \item In the category $\mathbf{Ab}$ of abelian groups and morphisms, finite products and coproducts are equivalent. This equivalence also happens in other categories, such as $R$-modules for a ring $R$ or vector spaces. This has an underlying idea of a type of category that relates these constructions: these are all \emph{abelian categories}, as in \cite[Section 5.5]{rotman2008introduction}.
 
-    We will not delve further into this concept so as not to deviate from the subject at hand. However, for those readers who are familiar with the notation, we cannot resist including Mitchel's theorem\cite[Chapter IV]{mitchell1965theory} .
+    We will not delve further into this concept so as not to deviate from the subject at hand. However, for those readers who are familiar with the notation, we cannot resist including Mitchell's theorem~\cite[Chapter IV]{mitchell1965theory}.
 
-    \begin{theorem}[Mitchell's Theorem] If A is a small abelian category, then there is a covariant full faithful exact functor $F : A \to Ab$.
+    \begin{theorem}[Mitchell's Theorem] If $A$ is a small abelian category, then there is a covariant, full, faithful, and exact functor $F : A \to \mathbf{Ab}$.
     \end{theorem}
 
-    As a consequence, any statement ``$p$ implies $q$'' where $p$ and $q$ are categorical statement about a diagram in $A$, if is true in  $Ab$, it holds true in $A$.
+    As a consequence, any statement ``$p$ implies $q$'' where $p$ and $q$ are categorical statements about a diagram in $A$, if it is true in $\mathbf{Ab}$, holds true in $A$.
   \end{itemize}
 \end{example}
 
@@ -379,7 +379,7 @@ In this notation $\sqcup$ denotes an inverted $\Pi$, with the meaning of being t
 % From my personal experience I have to say that I have seen more difficulties learning this notion rather than learning the utterly similar notion of product, probably because we are more used to think in terms of arrays rather than in terms of universality for the product. I think that thinking in terms of universality should be the way in to these concept.
 
 
-After learning about the product and the coproduct, we will focus now in the notion of pullback and its dual, the pushout. We will first define the category
+After learning about the product and the coproduct, we will focus now on the notion of pullback and its dual, the pushout. We will first define the category
 
 \[
   P = \begin{tikzcd}
@@ -390,10 +390,10 @@ After learning about the product and the coproduct, we will focus now in the not
 Then we can define the pullback:
 
 \begin{definition}\label{def:pullback}
-  Let $C$ be a category and $F:P\to C$ be a functor. Then the pullback of $Fx$ and $F_y$ denoted as $Fx\times_{Fz}Fy$ is the limit of the functor $F$.
+  Let $C$ be a category and $F: P \to C$ be a functor. Then the pullback of $Fx$ and $Fy$, denoted as $Fx \times_{Fz} Fy$, is the limit of the functor $F$.
 \end{definition}
 
-We can represent this structure in the following diagram. For any object $q$ and arrows $f':q\to Fx,g':q\to Fy$ we have:
+We can represent this structure in the following diagram. For any object $q$ and arrows $f': q \to Fx, g': q \to Fy$ we have:
 
 \[
   \begin{tikzcd}
@@ -418,37 +418,37 @@ Analogously, we can define:
 
 and define:
 \begin{definition}
-  Let $C$ be a category and $F:CoP\to C$ be a functor. Then the pushout of $Fx$ and $F_y$ denoted as $Fx\sqcup_{Fz}Fy$ is the colimit of the functor $F$.
+  Let $C$ be a category and $F: CoP \to C$ be a functor. Then the pushout of $Fx$ and $Fy$, denoted as $Fx \sqcup_{Fz} Fy$, is the colimit of the functor $F$.
 \end{definition}
 
-\begin{example}
-  \begin{itemize}\label{fiber-product}
-  \item Fiber Product: The fiber product is the canonical pullback of the $Top$ category. Let $X,Y,Z$ be topological spaces and let $f:X\to Z$ and $g: Y\to Z$ be continuous function. Then we define the fiber product as:
-    $$X\times_ZY = \{(x,y) \in X\times Y: fx=gy\}.$$ Note that, although it not usually noted, $X\times_Z Y$ depend on both $f$ and $g$. In a diagram:
+\begin{example}\label{fiber-product}
+  \begin{itemize}
+  \item Fiber product: The fiber product is the canonical pullback in the category $\mathbf{Top}$. Let $X, Y, Z$ be topological spaces and let $f: X \to Z$ and $g: Y \to Z$ be continuous functions. Then we define the fiber product as:
+    $$X \times_Z Y = \{(x, y) \in X \times Y : fx = gy\}.$$ Note that, although it is not usually noted, $X \times_Z Y$ depends on both $f$ and $g$. In a diagram:
     \[
       \begin{tikzcd}
         X\times_Z Y\arrow{r}{\pi_2}\arrow[swap]{d}{\pi_1} & Y\arrow{d}{g}\\
         X\arrow{r}{f} & Z
       \end{tikzcd}
     \]
-    where $\pi_i$ are the projection inherited from $X\times Y$. It is easy to check that, for any topological space $Q$ and any $f':Q\to X, g': Q \to Y$ such that
+    where $\pi_i$ are the projections inherited from $X \times Y$. It is easy to check that, for any topological space $Q$ and any $f': Q \to X, g': Q \to Y$ such that
     \[
       \begin{tikzcd}
-        Q\arrow{r}{f'}\arrow[swap]{d}{g'} & Y\arrow{d}{g}\\
+        Q\arrow{r}{g'}\arrow[swap]{d}{f'} & Y\arrow{d}{g}\\
         X\arrow{r}{f} & Z
       \end{tikzcd}
     \]
-    there is an unique $u:Q\to X\times_Z Y$ that maps $q\mapsto (f'q,g'q)$ for every $q\in Q$.\\
-  \item Seifert-Van-Kampen: This theorem is a classic result in Algebraic topology, that can be found in any classical source, such as \cite{munkres2000topology}. It was independently discovered by Seifert \cite{seifert1931konstruktion} and Van-Kampen \cite{van1933connection}.  We present the result as in  Brown's paper\cite{brown1967groupoids}.\\
+    there is a unique $u: Q \to X \times_Z Y$ that maps $q \mapsto (f'q, g'q)$ for every $q \in Q$.
+  \item Seifert--van Kampen: This theorem is a classic result in algebraic topology, that can be found in any classical source, such as \cite{munkres2000topology}. It was independently discovered by Seifert~\cite{seifert1931konstruktion} and van Kampen~\cite{van1933connection}. We present the result as in Brown's paper~\cite{brown1967groupoids}.
 
-    We denote by $\pi_1(X,A)$ the fundamental groupoid of the topological space $X$ over the set $A\subset X$. This notion was first showed by Brown. $\pi_1(X,X)$ would be the classical full fundamental groupoid, and $\pi_1(X,x_0)$ for some $x_0\in X$ would be the fundamental group of $X$ over $x_0$. Let us present the result.
-    \begin{theorem}[Seifert-Van-Kampen]
-      Let the topological space $X$  be covered by the interiors of two subspaces $X_1,X_2$ and let $A$
-      be a set which meets each path component of $X_1, X_2$ and $X_0=X_1\cap X_2$, and $i_1: X_0 \to X_i,j_i: X_i \to X $ be the canonical inclusions. Then $A$  meets each path component of $X$  and the following diagram is a pushout in the category of groupoids:
+    We denote by $\pi_1(X, A)$ the fundamental groupoid of the topological space $X$ over the set $A \subset X$. This notion was first introduced by Brown. $\pi_1(X, X)$ is the classical full fundamental groupoid, and $\pi_1(X, x_0)$ for some $x_0 \in X$ is the fundamental group of $X$ at $x_0$. Let us present the result.
+    \begin{theorem}[Seifert--van Kampen]
+      Let the topological space $X$ be covered by the interiors of two subspaces $X_1, X_2$, let $A$
+      be a set which meets each path component of $X_1, X_2$, and $X_0 = X_1 \cap X_2$, and let $i_1: X_0 \to X_1, i_2: X_0 \to X_2$ and $j_1: X_1 \to X, j_2: X_2 \to X$ be the canonical inclusions. Then $A$ meets each path component of $X$ and the following diagram is a pushout in the category of groupoids:
       \[
         \begin{tikzcd}
           \pi_1(X_0,A)\arrow{r}{\pi_1(i_1)}\arrow[swap]{d}{\pi_1(i_2)} & \pi_1(X_1,A)\arrow{d}{\pi_1(j_1)}\\
-          \pi_1(X_2,A)\arrow{r}{\pi_1(j_2)} & \pi_1(X,A).\\
+          \pi_1(X_2,A)\arrow{r}{\pi_1(j_2)} & \pi_1(X,A).
         \end{tikzcd}
       \]
 
@@ -458,9 +458,9 @@ and define:
   \end{itemize}
 \end{example}
 
-Note the  similarity of the pullback/pushout and the one of product/coproduct notation-wise. To understand these we have to consider the similarities of both construction. We are going to focus on the similarities of product and pullback, letting the coproduct/pushouts as duals.\\
+Note the similarity of the pullback/pushout and the product/coproduct notation-wise. To understand this, we have to consider the similarities between both constructions. We are going to focus on the similarities of product and pullback, leaving the coproduct/pushout as duals.
 
-In both case, the universal property consists of having an arrow to a generated object only if we have an arrow to each of its generators. In this line of reasoning, we can consider that the product is a pullback where we forget about the object $z$ and its arrows. One easy way to generate that case is to consider the construction when $Fz$ is a terminal object. In that case we have that the existence of $Ff$ and $Fg$ is a tautology, and we can consider 
+In both cases, the universal property consists of having an arrow to a generated object only if we have an arrow to each of its generators. In this line of reasoning, we can consider that the product is a pullback where we forget about the object $z$ and its arrows. One easy way to generate that case is to consider the construction when $Fz$ is a terminal object. In that case we have that the existence of $Ff$ and $Fg$ is a tautology, and we can consider
 
 \[
   \begin{tikzcd}
@@ -468,7 +468,7 @@ In both case, the universal property consists of having an arrow to a generated 
     \arrow[bend left]{dr}{q_2}
     \arrow[bend right,swap]{dl}{q_1}
     \arrow[dashed]{d}[description]{u} & & \\
-    Fx  & Fx\times_{Fz}Fy \arrow{r}{\pi_1} \arrow{l}[swap]{\pi_0}& Fy \\
+    Fx  & Fx\times_{Fz}Fy \arrow{r}{\pi_2} \arrow{l}[swap]{\pi_1}& Fy \\
   \end{tikzcd}
 \]
 
@@ -488,143 +488,144 @@ In both case, the universal property consists of having an arrow to a generated 
 
 \section{Adjoints}
 
-Adjointness is a fundamental theory within Category theory. It relates the homesets of two functors $F:C\to D, G:D\to C$. The importance of adjoints however, comes from it ubiquity among mathematics, often relate with the ubiquity of universality. This notion was first presented by Daniel M. Kan in \cite{kan1958adjoint}. For this section we follow the material presented in \cite{mac2013categories}. Adjoints are also called Adjunctions.\\
+Adjointness is a fundamental theory within category theory. It relates the hom-sets of two functors $F: C \to D$ and $G: D \to C$. The importance of adjoints, however, comes from its ubiquity in mathematics, often related to the ubiquity of universality. This notion was first presented by Daniel M. Kan in \cite{kan1958adjoint}. For this section we follow the material presented in \cite{mac2013categories}. Adjoints are also called adjunctions.
 
-We  will start by providing some intuitive notions, before a formal definition. Take the Forgetful Functor $U:Grp\to Set$, and the Free group Functor $\mathcal{F}:Set\to Grp$. We can see that it is not difficult to consider that we can compose $F$ and $G$ to make endofunctors. These endofunctors are far from being identities, nonetheless we have still a great relation between them: for every set $X$ and group $G$, there is a function $f: X \to UG$ for each morphism $g:FX\to U$. Conversely, any function from $X$ to $UG$ induces a morphism. \\
+We will start by providing some intuitive notions before a formal definition. Take the forgetful functor $U: \mathbf{Grp} \to \mathbf{Set}$ and the free group functor $F: \mathbf{Set} \to \mathbf{Grp}$. We can see that it is not difficult to consider that we can compose $F$ and $U$ to make endofunctors. These endofunctors are far from being identities; nonetheless, we still have a strong relation between them: for every set $X$ and group $G$, there is a function $f: X \to UG$ for each morphism $g: FX \to G$. Conversely, any function from $X$ to $UG$ induces a morphism.
 
-Any avid reader will detect by this point the taste of universality. But there is a bit more, we have a bijective relation on every image home-set of both $F$ and $G$. This is the underlying property of adjointness - to relate home-sets. Lets formalize this idea:
+Any avid reader will detect by this point the taste of universality. But there is a bit more: we have a bijective relation on every image hom-set of both $F$ and $G$. This is the underlying property of adjointness---to relate hom-sets. Let us formalize this idea:
 \begin{definition}
-  Let $D,C$ be categories. And adjunction is a triple $(F,G,\varphi):D\to C$ where $F,G$ are functors:
+  Let $D, C$ be categories. An adjunction is a triple $(F, G, \varphi): D \to C$ where $F, G$ are functors:
   \[
     \begin{tikzcd}
       D\arrow[r, shift left=.5ex, "G"{name=F}] &
       C\arrow[l, shift left=1ex, "F"{name=G}] \\
     \end{tikzcd}
   \]
-  while $\varphi$ is a transformation that maps each $(c,d) \in Ob(C\times D)$ with a bijection:
+  while $\varphi$ is a transformation that maps each $(c, d) \in \Ob(C \times D)$ to a bijection:
   \[
-    \varphi_{c,d}:\hom_A(Fd, c)\equiv\hom_X(d, Gc).
+    \varphi_{c,d}: \hhom_C(Fd, c) \cong \hhom_D(d, Gc)
   \]
-  which is natural in $c$ and $d$. 
+  which is natural in $c$ and $d$.
 \end{definition}
 
 \begin{remark}
-  but we will stick with the notation of $F$ being the \emph{left adjoint} and $G$ being the \emph{right adjoint}, denoted as $F\dashv_\varphi G$ or just $F\dashv G$. When a functor \emph{is} a left (resp. right) adjoint it \emph{has} a right (resp. left) adjoint.\\
+  We will stick with the notation of $F$ being the \emph{left adjoint} and $G$ being the \emph{right adjoint}, denoted as $F \dashv_\varphi G$ or just $F \dashv G$. When a functor \emph{is} a left (resp.\ right) adjoint, it \emph{has} a right (resp.\ left) adjoint.
 \end{remark}
-We have a bit to unpack in this definition. We will start to understand that $\varphi:Hom_C(F\cdot, \cdot)\to \hom_D(\cdot, G\cdot)$ is a natural bijection in each variable. That is, for every $f:d\to d'\in C,k:c\to c' \in D$ the following diagrams commutes.
+We have a bit to unpack in this definition. We will start by understanding that $\varphi: \hhom_C(F\cdot, \cdot) \Rightarrow \hhom_D(\cdot, G\cdot)$ is a natural bijection in each variable. That is, for every $f: d' \to d \in \Ar(D)$ and $g: c \to c' \in \Ar(C)$, the following diagrams commute:
 \[
   \begin{tikzcd}
-    \hom_C(Fd,c) \arrow{d}{\hom_C(Fd,\cdot)(g)}\arrow{r}{\varphi_{c,d}}
-    &\hom_D(d,Gc)\arrow{d}{\hom_D(d,G\cdot)(g)}&
-    \hom_C(Fd,c) \arrow{d}{\hom_C(F\cdot,c)(f)}\arrow{r}{\varphi_{c,d}}
-    &\hom_D(d,Gc)\arrow{d}{\hom_D(\cdot,Gc)(f)}\\
-    \hom_C(Fd,c') \arrow{r}{\varphi_{c',d}}  &\hom_D(d,Gc')&
-    \hom_C(Fd,c') \arrow{r}{\varphi_{c,d'}}  &\hom_D(d,Gc')
+    \hhom_C(Fd,c) \arrow{d}{\hhom_C(Fd,\cdot)(g)}\arrow{r}{\varphi_{c,d}}
+    &\hhom_D(d,Gc)\arrow{d}{\hhom_D(d,G\cdot)(g)}&
+    \hhom_C(Fd,c) \arrow{d}{\hhom_C(F\cdot,c)(f)}\arrow{r}{\varphi_{c,d}}
+    &\hhom_D(d,Gc)\arrow{d}{\hhom_D(\cdot,Gc)(f)}\\
+    \hhom_C(Fd,c') \arrow{r}{\varphi_{c',d}}  &\hhom_D(d,Gc')&
+    \hhom_C(Fd',c) \arrow{r}{\varphi_{c,d'}}  &\hhom_D(d',Gc)
   \end{tikzcd}
 \]
 
-The definition of adjoint can be reworked as:
+The definition of an adjunction can be reworked as:
 \begin{proposition}\label{description:adjoint}
-  An adjoint can be described as a bijection that send each $f:Fx\to a\in A$ to $\varphi(f):x\to Ga$ such that, for every $h:x\to x'\in X, k: a\to a'\in A$:
-  $$\varphi(k\circ f) = Gk \circ \varphi(f), \qquad \varphi(f\circ Fh) = \varphi(f)\circ h.$$
+  An adjunction $(F, G, \varphi): D \to C$ can be described as a family of bijections that sends each $f: Fd \to c \in \Ar(C)$ to $\varphi(f): d \to Gc \in \Ar(D)$ such that, for every $h: d' \to d \in \Ar(D)$ and $k: c \to c' \in \Ar(C)$:
+  $$\varphi(k \circ f) = Gk \circ \varphi(f), \qquad \varphi(f \circ Fh) = \varphi(f) \circ h.$$
 \end{proposition}
 \begin{proof}
-  These conditions ensures the naturality of the bijection.
+  These conditions ensure the naturality of the bijection.
 \end{proof}
 \begin{remark}
   It is equivalent to require $\varphi^{-1}$ to be natural.
 \end{remark}
 
-This proposition, that can be obviated and is rarely used by itself, is really important as it encapsulate the idea behind the commonplace concepts of \emph{unit} and \emph{counit}. The key reasoning behind these objects is to consider what would happen whenever $f$ is the identity, following the notation of the previous proposition. This provide us of full control of the bijection based only on arrow $\varphi(f)$. This is also the fundamental idea behind proposition \ref{Yoneda-proposition}.\\
+This proposition, which might seem obvious and is rarely used by itself, is really important as it encapsulates the idea behind the commonplace concepts of \emph{unit} and \emph{counit}. The key reasoning behind these objects is to consider what would happen whenever $f$ is the identity, following the notation of the previous proposition. This provides us with full control of the bijection based only on the arrow $\varphi(f)$. This is also the fundamental idea behind Proposition~\ref{Yoneda-proposition}.
 
-We have already suggested the relationship between universality and adjointness. We can summary that relation in the following property:
+We have already suggested the relationship between universality and adjointness. We can summarize that relation in the following property:
 \begin{proposition}\label{prop:univAdjoint}
-  An adjunction $(F,G,\varphi): D\to C $ determines:
+  An adjunction $(F, G, \varphi): D \to C$ determines:
   \begin{itemize}
-  \item a natural transformation $\eta: I_D \to GF$ such that $\eta(d):d\to GFd$ is universal to $G$ from $d$ for every $d\in Ob(D)$. Conversely, we can define:
-    $$\varphi(f:Fd\to c) = Gf\circ \eta(d): d\to G c.$$
-  \item a natural transformation $\epsilon: FG\to I_C$ such that $\varepsilon(c):FGc\to c$ is universal from $c$ to $F$ and we can define:
-    $$\varphi(g:d\to Gc) = \varepsilon(c)\circ Fg: Fd\to c.$$
-  \item We have that the natural transformation $\eta_{G\cdot} \circ G(\varepsilon_\cdot)$ is the identity natural transformation.
+  \item a natural transformation $\eta: 1_D \Rightarrow GF$ such that $\eta(d): d \to GFd$ is universal from $d$ to $G$ for every $d \in \Ob(D)$. Conversely, we can define:
+    $$\varphi(f: Fd \to c) = Gf \circ \eta(d): d \to Gc.$$
+  \item a natural transformation $\varepsilon: FG \Rightarrow 1_C$ such that $\varepsilon(c): FGc \to c$ is universal from $F$ to $c$ for every $c \in \Ob(C)$, and we can define:
+    $$\varphi^{-1}(g: d \to Gc) = \varepsilon(c) \circ Fg: Fd \to c.$$
+  \item We have that the natural transformation $G(\varepsilon_\cdot) \circ \eta_{G\cdot}$ is the identity natural transformation.
   \end{itemize}
 \end{proposition}
 \begin{remark}
-  We can therefore consider an adjoint $(F,G,\varphi)$ as a quintuple  $(F,G,\varphi,\eta,\varepsilon)$. $\eta$ is usually called the \emph{unit} and $\varepsilon$ is called the \emph{counit}.
+  We can therefore consider an adjunction $(F, G, \varphi)$ as a quintuple $(F, G, \varphi, \eta, \varepsilon)$. $\eta$ is usually called the \emph{unit} and $\varepsilon$ is called the \emph{counit}.
 \end{remark}
 
 \begin{proof}
   \begin{itemize}
-  \item Let $a=Fd$, then we have a natural bijection $\varphi$:
-    $$\hom_C(a, c)\equiv\hom_D(d, Gc).$$
-    By proposition \ref{Yoneda-proposition} we have an universal arrow $\eta_d:d\to Ga=GFd$ is provided, where $\eta_d = \varphi(1_a)$. The function $d\to \eta(d)$ is natural $I_D\to GF$ as the following diagram commutes due to the naturality of $\varphi$:
+  \item Let $a = Fd$; then we have a natural bijection $\varphi$:
+    $$\hhom_C(a, c) \cong \hhom_D(d, Gc).$$
+    By Proposition~\ref{Yoneda-proposition}, a universal arrow $\eta_d: d \to Ga = GFd$ is provided, where $\eta_d = \varphi(1_a)$. The assignment $d \mapsto \eta_d$ is a natural transformation $1_D \Rightarrow GF$, as the following diagram commutes due to the naturality of $\varphi$:
     \[
       \begin{tikzpicture}
         \node {\begin{tikzcd}[column sep=20mm]
-            d\ar[r,"\eta c"]\ar[d,"h"] & GFd\ar[d,"GFh"]\\
-            d'\ar[r,"\eta c'"] & GFd''.
+            d\ar[r,"\eta_d"]\ar[d,"h"] & GFd\ar[d,"GFh"]\\
+            d'\ar[r,"\eta_{d'}"] & GFd'.
           \end{tikzcd}};
       \end{tikzpicture}
     \]
 
   \item Analogous.
-  \item $1_Ga = G(\varepsilon_a)\circ \eta_{Ga}$.
-  \end{itemize} 
+  \item $1_{Ga} = G(\varepsilon_a) \circ \eta_{Ga}$.
+  \end{itemize}
 \end{proof}
 
-From this proposition we can see that we may be able to define an adjoint based only on the universal arrows provided. We can summary a few equivalent definition of adjoint:
+From this proposition we can see that we may be able to define an adjunction based only on the universal arrows provided. We can summarize a few equivalent definitions of an adjunction:
 \begin{proposition}\label{prop:equivdefinition}
-  Each adjoint $(F,G,\varphi,\eta,\varepsilon):D\to C$ is completely determined by the items in any one of the following list:
+  Each adjunction $(F, G, \varphi, \eta, \varepsilon): D \to C$ is completely determined by the items in any of the following:
   \begin{enumerate}
-  \item $F,G$ and a natural transformation $\eta:1_D\to GF$ such that $\eta(d)$ is universal for every $d\in Ob(D)$.
-  \item $F,G$ and a natural transformation $\varepsilon:FG\to 1_C$ such that $\varepsilon(c)$ is universal for every $c\in \Ob(C)$.
-  \item $G$ and for each $d\in Ob(D)$, an object $F_0(d)\in Ob(C)$ and an universal arrow $\nu(x):d \to GF_0 d$.
-  \item $F$ and for each $c\in Ob(C)$, an object $G_0(c)\in Ob(D)$ and an universal arrow $\varepsilon(c):c \to GF_0 c$.
-  \item  $F,G$ and two natural transformation $\eta: I_D\to GF$, $\varepsilon: FG\to I_C$ such that both composites are identities.
+  \item $F, G$ and a natural transformation $\eta: 1_D \Rightarrow GF$ such that $\eta(d)$ is universal for every $d \in \Ob(D)$.
+  \item $F, G$ and a natural transformation $\varepsilon: FG \Rightarrow 1_C$ such that $\varepsilon(c)$ is universal for every $c \in \Ob(C)$.
+  \item $G$, and for each $d \in \Ob(D)$, an object $F_0(d) \in \Ob(C)$ and a universal arrow $\eta(d): d \to GF_0 d$.
+  \item $F$, and for each $c \in \Ob(C)$, an object $G_0(c) \in \Ob(D)$ and a universal arrow $\varepsilon(c): FG_0 c \to c$.
+  \item $F, G$ and two natural transformations $\eta: 1_D \Rightarrow GF$ and $\varepsilon: FG \Rightarrow 1_C$ such that both triangle composites ($G\varepsilon \circ \eta G$ and $\varepsilon F \circ F\eta$) are identities.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \begin{enumerate}
     
-  \item We need to define the natural bijection $\varphi: \hom_C(F\cdot,\cdot)\to \hom_D(\cdot,G\cdot)$. Let  for each $f:Fd \to c$:
-    $$\varphi(g) = Gf\circ \eta(c): d \to Gc$$ Is well defined and it is a bijection  due to $\eta(d)$ universality.\\
+  \item We need to define the natural bijection $\varphi: \hhom_C(F\cdot, \cdot) \Rightarrow \hhom_D(\cdot, G\cdot)$. For each $f: Fd \to c$, let:
+    $$\varphi(f) = Gf \circ \eta(d): d \to Gc.$$
+    It is well-defined and is a bijection due to the universality of $\eta(d)$.
 
-    It is natural in $d$ because $\eta$ is natural and is natural in $c$ because $G$ s a functor.
+    It is natural in $d$ because $\eta$ is natural, and it is natural in $c$ because $G$ is a functor.
   \item Dual of the previous.
-  \item We will proof that there is only one functor with $F_0$ as object function such that $\eta (d): I_D\to GF$ is natural. The naturality and universality told us that each $h:d\to d'\in Ob(D)$ induces two arrows:
+  \item We will prove that there is only one functor with $F_0$ as object function such that $\eta: 1_D \Rightarrow GF$ is natural. Naturality and universality tell us that each $h: d \to d' \in \Ar(D)$ induces two arrows:
     \[
       \begin{tikzcd}
-        F_0 d\arrow[dashed]{d} & d\arrow{d}{h}\arrow{r}{\eta (d)}&GF_0d\arrow[dashed]{d}\\
-        F_0 d'& d'\arrow{r}{\eta (d')} & GF_0d'
+        F_0 d\arrow[dashed]{d} & d\arrow{d}{h}\arrow{r}{\eta(d)}&GF_0d\arrow[dashed]{d}\\
+        F_0 d'& d'\arrow{r}{\eta(d')} & GF_0d'
       \end{tikzcd}
     \]
-    So the only way to define $Fh= \eta (d) \circ h$. We conclude applying 1.
+    So $Fh: F_0 d \to F_0 d'$ is uniquely defined by $GFh \circ \eta(d) = \eta(d') \circ h$. We conclude by applying~(1).
   \item Dual of the previous.
-  \item We use $\eta$ and $\varsepsilon$ to define two functions:
+  \item We use $\eta$ and $\varepsilon$ to define two functions:
     \[
       \begin{tikzcd}
-        \hom_C(Fd,c) \arrow[r, shift left=.5ex, "\tau"{name=F}] &
-        \hom_D(d,Gc)\arrow[l, shift left=1ex, "\sigma"{name=G}] \\
+        \hhom_C(Fd,c) \arrow[r, shift left=.5ex, "\tau"{name=F}] &
+        \hhom_D(d,Gc)\arrow[l, shift left=1ex, "\sigma"{name=G}] \\
       \end{tikzcd}
     \]
 
-    such that $\tau(f) = Gf\circ \eta_d$ and $\sigma(g)=\varpesilon_d \circ Fg$. as both composites are the identity, $\tau \circ \sigma$ and $\sigma \circ \tau$ are the identities. It is clearly natural due to proposition \ref{description:adjoint}.
+    such that $\tau(f) = Gf \circ \eta_d$ and $\sigma(g) = \varepsilon_c \circ Fg$. As both composites are the identity, $\tau \circ \sigma$ and $\sigma \circ \tau$ are the identities. It is clearly natural due to Proposition~\ref{description:adjoint}.
   \end{enumerate}
 \end{proof}
 To further illustrate this concept we present some examples:
 \begin{example}
   \begin{itemize}
-  \item Free category from a graph and forgetful functor:  Given a graph $G$, we can define the free category $\mathcal{F}(G)$ by adding the arrows needed for the graph to satisfy the category axioms, that is:
+  \item Free category from a graph and forgetful functor: Given a graph $G$, we can define the free category $\mathcal{F}(G)$ by adding the arrows needed for the graph to satisfy the category axioms, that is:
     \begin{itemize}
     \item $\mathcal{F}(G)$ has as objects all nodes in $G$.
-    \item $\mathcal{F}(G)$ has as arrows all identities in $G$, and every finite composition $f=f_1\circ f_2\circ ... \circ f_n$ where $f_i$ is either an identity or an arrow in $G$. Note that the concept of arrow composition in graph can be applied directly from it categorical definition.
+    \item $\mathcal{F}(G)$ has as arrows all identities in $G$, and every finite composition $f = f_1 \circ f_2 \circ \dots \circ f_n$ where $f_i$ is either an identity or an arrow in $G$. Note that the concept of arrow composition in a graph can be applied directly from its categorical definition.
     \end{itemize}
     
-    Then, we can define a functor $\mathcal{F}:Graph \to Cat$ that maps every (small) graph $G$ to $\mathcal{F}(G)$ and every graph morphism $\varphi$ to a category morphism, that take
-    $$f=f_1\circ f_2\circ ... \circ f_n \mapsto (\mathcal{F}\varphi) f = \varphi (f_1)\circ \varphi (f_2)\circ ... \circ \varphi (f_n).$$
+    Then, we can define a functor $\mathcal{F}: \mathbf{Grph} \to \mathbf{Cat}$ that maps every (small) graph $G$ to $\mathcal{F}(G)$ and every graph morphism $\varphi$ to a category morphism that takes
+    $$f = f_1 \circ f_2 \circ \dots \circ f_n \mapsto (\mathcal{F}\varphi) f = \varphi(f_1) \circ \varphi(f_2) \circ \dots \circ \varphi(f_n).$$
 
-    We can see that we have an adjoint $F \dashv U$ where the unit is given by the insertion of generators.
-  \item \v{C}ech compactification\cite{wiki:stonecech}: We have presented in \ref{example:stone-cech} the $\beta: Hauss \to Comp$ Stone-\v{C}ech functor. If we consider the injection of categories $i: Comp \to Hauss$ we can check that is an adjoint $\beta \dashv i$.
+    We can see that we have an adjunction $\mathcal{F} \dashv U$ where the unit is given by the insertion of generators.
+  \item \v{C}ech compactification~\cite{wiki:stonecech}: We have presented in Example~\ref{example:stone-cech} the Stone--\v{C}ech functor $\beta: \mathbf{Hauss} \to \mathbf{Comp}$. If we consider the inclusion of categories $i: \mathbf{Comp} \to \mathbf{Hauss}$, we can check that there is an adjunction $\beta \dashv i$.
   \end{itemize}
 \end{example}
 
@@ -633,36 +634,35 @@ To further illustrate this concept we present some examples:
 
 
 \subsection{Equivalence of Categories}
-We can define an isomorphism of categories the same way that we define isomorphisms in any other category: an isomorphism is an arrow (Functor) with a two sided inverse. This definition, while standard, is quite restrictive. We are going to need some more lax concept of equivalence of categories, in the sense that while not being exactly the same, they are mostly the same. Formally:
+We can define an isomorphism of categories the same way that we define isomorphisms in any other category: an isomorphism is an arrow (functor) with a two-sided inverse. This definition, while standard, is quite restrictive. We are going to need a more relaxed concept of equivalence of categories, in the sense that while not being exactly the same, they are mostly the same. Formally:
 
 \begin{definition}
-  A functor $F:C\to D$ is an equivalence of categories if there exists a functor $G:D\to C$  and two natural isomorphisms $\varphi: I_C \to GF$ and $\zeta: I_D\to FG$
+  A functor $F: C \to D$ is an equivalence of categories if there exists a functor $G: D \to C$ and two natural isomorphisms $\varphi: 1_C \Rightarrow GF$ and $\zeta: 1_D \Rightarrow FG$.
 \end{definition}
 
 
-For the canonical example we may introduce a really organic concept: the \emph{skeleton} of a category. Quite often in mathematics we do not consider all objects of certain type, but rather objects up to isomorphism. The skeleton category of a category $C$ is another category where we consider the objects up to isomorphism. Formally:
+For the canonical example we may introduce a really organic concept: the \emph{skeleton} of a category. Quite often in mathematics we do not consider all objects of a certain type, but rather objects up to isomorphism. The skeleton category of a category $C$ is another category where we consider the objects up to isomorphism. Formally:
 \begin{definition}
-  Let $C$ be a category. The skeleton of $C$, namely $ske(C)$, is a subcategory  such that every object in $C$ is isomorphic to an object in $ske(C)$.
+  Let $C$ be a category. The skeleton of $C$, namely $\operatorname{ske}(C)$, is a subcategory such that every object in $C$ is isomorphic to a unique object in $\operatorname{ske}(C)$.
 \end{definition}
 
-The definition of equivalence of categories previously outline will allow us, for example, to consider $C\sim ske(C)$, while not being isomorphic. Continuing our discussion, it is not difficult to draw similarities between equivalences and adjoints. That motivates the further definition:
+The definition of equivalence of categories previously outlined will allow us, for example, to consider $C \simeq \operatorname{ske}(C)$, while not being isomorphic. Continuing our discussion, it is not difficult to draw similarities between equivalences and adjoints. That motivates the further definition:
 \begin{definition}
-  Let $(F,G,\varphi,\eta,\varepsilon)$ be an adjoint. It is called an \emph{adjoint equivalence} whenever $\eta$ and $\varepsilon$ are natural equivalences.
+  Let $(F, G, \varphi, \eta, \varepsilon)$ be an adjunction. It is called an \emph{adjoint equivalence} whenever $\eta$ and $\varepsilon$ are natural isomorphisms.
 \end{definition}
-It is clear that every adjoint equivalence induces two equivalences in $F$ and $G$. We state this idea in the following proposition:
+It is clear that every adjoint equivalence induces two equivalences, $F$ and $G$. We state this idea in the following proposition:
 \begin{proposition}\cite[Theorem 1, 4.4]{mac2013categories}
-  Let $F:C\to D$ be a functor. Then the following properties are equivalent:
+  Let $F: C \to D$ be a functor. Then the following properties are equivalent:
   \begin{itemize}
   \item[i)] $F$ is an equivalence of categories.
-  \item[ii)] $F$ is part of an adjoint equivalence. 
-  \item[iii)] $F$ is full and faithful, and each object $d\in D$ is isomorphic to $Fc$ for some object $c\in C$.  
-  \end{itemize}  
+  \item[ii)] $F$ is part of an adjoint equivalence.
+  \item[iii)] $F$ is full and faithful, and each object $d \in \Ob(D)$ is isomorphic to $Fc$ for some object $c \in \Ob(C)$.
+  \end{itemize}
 \end{proposition}
-\begin{proof}\
-  \  
+\begin{proof}\leavevmode
   \begin{itemize}
-  \item[$ii)\implies i)$] Given an equivalent adjoint $(F,G,\varphi,\eta,\varepsilon)$, then $F$ is an equivalence with $G,\eta,\varepsilon$. 
-  \item[$i)\implies iii)$] $\varphi: GF\equiv I_C$ implies that for every $c\in Ob(C)$ we can consider $c\equiv GFc$. Then considering the natural isomorphism $\zeta: FG\equiv I_D$ states for every $f:a\to a'\in D$
+  \item[$ii) \implies i)$] Given an adjoint equivalence $(F, G, \varphi, \eta, \varepsilon)$, then $F$ is an equivalence with $G, \eta, \varepsilon$.
+  \item[$i) \implies iii)$] $\varphi: GF \cong 1_C$ implies that for every $c \in \Ob(C)$ we have $c \cong GFc$. Then considering the natural isomorphism $\zeta: FG \cong 1_D$ gives, for every $f: a \to a'$ in $D$,
     \[
       \begin{tikzcd}
         FGa \arrow{d}{FG f}& a\arrow{d}{f}\arrow{l}{\zeta^{-1} a}\\
@@ -670,22 +670,22 @@ It is clear that every adjoint equivalence induces two equivalences in $F$ and $
       \end{tikzcd}
     \]
 
-    there is one $FG f$ for each $f$ and we get that $G$ is faithful. Faithfullnes of $F$ can be prove symmetrically. To see that $G$ is full we can consider any $h:Ga\to Ga'$ and defining $f=\zeta a\circ h \circ \zeta a'$ we follow hat $FG f = Gh$. As $T$ is faithfully, $Gf=h$ so that $G$ is full. Proceed symmetrically with $F$.  
-  \item[$iii)\implies ii)$]
+    there is one $FG f$ for each $f$, and we get that $G$ is faithful. Faithfulness of $F$ can be proved symmetrically. To see that $G$ is full, we can consider any $h: Ga \to Ga'$ and, defining $f = \zeta a' \circ Fh \circ \zeta^{-1} a$, it follows that $FG f = Fh$. As $F$ is faithful, $Gf = h$, so $G$ is full. Proceed symmetrically with $F$.
+  \item[$iii) \implies ii)$]
 
 
-    We need to construct $G$ so that $F$ is a left adjoint. The idea is to define $\eta$ and apply the previously developed characterizations.\\
+    We need to construct $G$ so that $F$ is a right adjoint. The idea is to define $\eta$ and apply the previously developed characterizations.
 
 
-    Due to the fully faithfulness of $F$ we can choose for every $d\in D$ an object $c\in C$ such that there is an isomorphism $\eta d: d \to Fc$ and for each $c'\in C, f:d\to Fc'\in D$ there is some $g\in Ar(C)$ (that exists because $F$ is full and is unique because of faithful) such that:
+    By assumption, we can choose for every $d \in \Ob(D)$ an object $c \in \Ob(C)$ such that there is an isomorphism $\eta_d: d \to Fc$, and for each $c' \in \Ob(C)$ and $f: d \to Fc' \in \Ar(D)$ there is some $g \in \Ar(C)$ (which exists because $F$ is full and is unique because $F$ is faithful) such that:
     \[
       \begin{tikzcd}
-        d\arrow[leftrightarrow]{r}{\eta d}\arrow[swap]{dr}{f}& Fc\arrow{d}{Fg}\\
+        d\arrow[leftrightarrow]{r}{\eta_d}\arrow[swap]{dr}{f}& Fc\arrow{d}{Fg}\\
         & Fc'.
       \end{tikzcd} 
     \]  
 
-    We define $G_0d = c$. Also note  that $\eta d$ is universal from $d$ to $F$. Therefore, $F$ is part of an adjoint by proposition \ref{prop:equivdefinition} $F$ is part of an adjoint $(F,G,\eta, \varepsilon)$. As with every adjoint, $F (\varepsilon c)\circ \eta (Fc) =1_{Gc}$. Thus $F(\varepsilon c)$ is invertible and by  fully faithfulness of $F$ so is $\epsilon c$, thus having an adjoint equivalence.
+    We define $G_0 d = c$. Also note that $\eta_d$ is universal from $d$ to $F$. Therefore, by Proposition~\ref{prop:equivdefinition}, $F$ is part of an adjunction $(G, F, \varphi, \eta, \varepsilon)$. As with every adjunction, $F(\varepsilon_c) \circ \eta_{Fc} = 1_{Fc}$. Thus $F(\varepsilon_c)$ is invertible, and by the full faithfulness of $F$ so is $\varepsilon_c$, thus yielding an adjoint equivalence.
 
 
     % We name $\zeta: Ob(D)  \to Ob(C)$ to the mapping  such that $d\equiv F(\zeta d = c)$. Naming $\eta d: d \to c$ to the denoted isomorphism, we can see that
@@ -702,79 +702,79 @@ It is clear that every adjoint equivalence induces two equivalences in $F$ and $
 \end{proof}
 
 
-In the next few subsection, we are going to introduce categories, with some additional structures onto them. This type of considerations, are commonplace in category theory, and will provide useful considerations.
+In the next subsection, we are going to introduce categories with some additional structure on them. This type of consideration is commonplace in category theory and will provide useful tools.
 
 % \subsection{Monad}
 
 
 
-\subsection{Closed Cartesian Categories}\label{subsect:CCC}
+\subsection{Cartesian Closed Categories}\label{subsect:CCC}
 
-The notion of product seen in \ref{prod-univ} is a notion that seek to catch the essence of what the Cartesian product is in the category of Set. In this category it happens that for any two objects, one can consider the product without any hesitance about it existence. A \emph{Cartesian category} will be a category that, in some sense, maintain this property (of being closed under Cartesian product). Formally: 
+The notion of product seen in Definition~\ref{prod-univ} is a notion that seeks to capture the essence of what the Cartesian product is in the category $\mathbf{Set}$. In this category it happens that for any two objects, one can consider the product without any hesitance about its existence. A \emph{Cartesian category} will be a category that, in some sense, maintains this property (of being closed under Cartesian product). Formally:
 \begin{definition}
-  A Cartesian category is a category with a specified terminal object $T$ and for which every finite product exists.
+  A Cartesian category is a category with a specified terminal object $1$ and for which every finite product exists.
 \end{definition}
 \begin{remark}
-  Finite product are equivalent to binary product.
+  Finite products are equivalent to binary products (together with a terminal object).
 \end{remark}
 
-Nonetheless, further on the text we will need categories with some even nicer properties. These categories are called \emph{closed Cartesian categories}. We will define them formally first, and after unpack the information that the definition contains:
+Nonetheless, later in the text we will need categories with some even nicer properties. These categories are called \emph{Cartesian closed categories}. We will define them formally first, and afterward unpack the information that the definition contains:
 
 \begin{definition}\label{def:CCC}
-  A $C$ is closed Cartesian category, CCC for short, if each of the following functors:
+  A category $C$ is a \emph{Cartesian closed category} (CCC for short) if each of the following functors:
   \begin{center}
     \begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
-      $\qquad F_1:C\to 1$&$ F_2=\Delta: C \to C\times C $&$ F_{3}^b:C \to C$\\
-      $\qquad \qquad c\to e$&$ \qquad \qquad c \to  (c,c)$&$ \qquad c \to c\times b$\\
+      $\qquad F_1: C \to 1$&$ F_2 = \Delta: C \to C \times C $&$ F_{3}^b: C \to C$\\
+      $\qquad \qquad c \mapsto e$&$ \qquad \qquad c \mapsto (c, c)$&$ \qquad c \mapsto c \times b$\\
     \end{tabular}
   \end{center}
   has a \emph{specified} right adjoint, denoted by:
   \begin{center}
     \begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
-      $\qquad G_1:1\to C$&$ G_2:  C\times C\to C $&$ G_{3}^b:C \to C$\\
-      $\qquad \qquad e\to t$&$ \  \qquad (c,b)\to c \times b$&$ \qquad c \to c^b$\\
+      $\qquad G_1: 1 \to C$&$ G_2: C \times C \to C $&$ G_{3}^b: C \to C$\\
+      $\qquad \qquad e \mapsto 1$&$ \  \qquad (c, b) \mapsto c \times b$&$ \qquad c \mapsto c^b$\\
     \end{tabular}
-    where there is one $F_3^b\dashv G_3^b$ for every $b\in \Ob(C)$.
+    where there is one $F_3^b \dashv G_3^b$ for every $b \in \Ob(C)$.
   \end{center}
 
   These adjoints provide us with a lot of information:
   \begin{itemize}
-  \item From $F_1$ being an adjoint we get that $t$ is terminal as for every $c\in Ob(C)$:
-    $$\{id_e\} \equiv \hom_1(F_1(c), e) \equiv \hom_C(c,Ge=t)   $$
-  \item From $F_2$ we get that every pair $c,b$ has a product at is states the universal property of product:
-    $$\hom_{C\times C}(F_2(c), (c',b'))\equiv \hom_{C\times C}((c,c), (c',b')) \equiv \hom_C(c,c'\times b')$$
-    that is, for every object in $c\in C$, to provide a morphism to $c\to c'\times b'$ is the same that providing to morphisms $c\to c',c\to b'$.
-  \item First of all, as every product exists, and it specified by $F_2$, we can define $F_3^b$ for every $b$. Then, it adjointness states that:
-    $$\hom_C(c\times b, d) \equiv \hom_C(c,d^b)   $$
+  \item From $F_1$ being a left adjoint we get that $1$ is terminal, as for every $c \in \Ob(C)$:
+    $$\{1_e\} \cong \hhom_1(F_1(c), e) \cong \hhom_C(c, G_1 e = 1).$$
+  \item From $F_2$ we get that every pair $c, b$ has a product, as it states the universal property of the product:
+    $$\hhom_{C\times C}(F_2(c), (c', b')) \cong \hhom_{C\times C}((c, c), (c', b')) \cong \hhom_C(c, c' \times b'),$$
+    that is, for every object $c \in \Ob(C)$, providing a morphism $c \to c' \times b'$ is the same as providing two morphisms $c \to c'$ and $c \to b'$.
+  \item First of all, as every product exists and is specified by $G_2$, we can define $F_3^b$ for every $b$. Then, its adjointness states that:
+    $$\hhom_C(c \times b, d) \cong \hhom_C(c, d^b).$$
 
-    This object $d^b$ is called the exponential object or map object. Note that to fully define the adjoint we can take one of two steps,  the functor $G_3^b$ is defined only on the objects:
+    This object $d^b$ is called the exponential object or map object. Note that to fully define the adjoint we can take one of two steps, as the functor $G_3^b$ is defined only on objects:
     \begin{itemize}
     \item We can define how $G_3^b$ acts on arrows.
-    \item We can  provide an arrow $\varepsilon$:
-      $$\varepsilon: F_3^bG_3^b(c) = c^b\times b \to c = I(c)$$
+    \item We can provide an arrow $\varepsilon$:
+      $$\varepsilon: F_3^b G_3^b(c) = c^b \times b \to c = 1_C(c)$$
       that is natural in $c$ and universal from $F_3^b$ to $c$.
     \end{itemize}
 
-    The intuitive notion is that this object represent in some way the arrows from $b$ to $c$, being a generalization of the function set of two small sets. The best way to understand this adjoint is by the natural transformation $\varepsilon^b(c^b\times b) = c$. In this context, this is called \emph{evaluation arrow}. In the context of $Set$ this amount to the classic evaluation of a function.\\
+    The intuitive notion is that this object represents in some way the arrows from $b$ to $c$, being a generalization of the function set of two small sets. The best way to understand this adjoint is by the natural transformation $\varepsilon_c^b: c^b \times b \to c$. In this context, this is called the \emph{evaluation arrow}. In the context of $\mathbf{Set}$, this amounts to the classic evaluation of a function.
 
   \end{itemize}
 \end{definition}
 
 \begin{remark}
-  Note that a Closed Cartesian category grow in the notion of a Cartesian category. It is in fact a Cartesian category on which we have a function object, with an evaluation arrow that is universal.
+  Note that a Cartesian closed category builds on the notion of a Cartesian category. It is in fact a Cartesian category in which we have an exponential (function) object, with an evaluation arrow that is universal.
 \end{remark}
 
-Cartesian Closed Categories will be reformulated in Chapter 4, proposition \ref{def2:CCC}. We will use this last ideas in other to equationally present the concept. For now on, lets provide some examples of Cartesian Closed Categories:
+Cartesian closed categories will be reformulated in Chapter~\ref{chap:4}, Proposition~\ref{def2:CCC}. We will use these last ideas in order to equationally present the concept. For now, let us provide some examples of Cartesian closed categories:
 
 
 
 
 \begin{example}
   \begin{itemize}
-  \item $Set$. We have the set $\{*\}$ as a terminal object, products as in example \ref{example:prod}. Given two sets $C, B$ we can define the exponential object $C^B= \hhom (B,C)$. The adjointness is then implied by the currying process:
-    $$g: A\times B \to C \mapsto f: A \to B^C,$$
-    where $f(a)(\cdot) = g(a,\cdot)$.
-  \item We will prove in chapter \ref{chap:4} that $\lambda$-calculus is, in some sense, a closed Cartesian category.
+  \item $\mathbf{Set}$. We have the set $\{*\}$ as a terminal object and products as in Example~\ref{example:prod}. Given two sets $C, B$, we can define the exponential object $C^B = \hhom_{\mathbf{Set}}(B, C)$. The adjointness is then implied by the currying process:
+    $$g: A \times B \to C \longmapsto f: A \to C^B,$$
+    where $f(a)(\cdot) = g(a, \cdot)$.
+  \item We will prove in Chapter~\ref{chap:4} that $\lambda$-calculus is, in some sense, a Cartesian closed category.
   \end{itemize}
 \end{example}
 
@@ -782,16 +782,17 @@ Cartesian Closed Categories will be reformulated in Chapter 4, proposition \ref{
 We can consider the duals:
 
 \begin{definition}
-  A \emph{Cartesian} category is a category with a specified initial object $\bot$ and for which every finite coproduct exists. A \emph{bi-Cartesian} category is a category that is both Cartesian and cocartesian.
+  A \emph{cocartesian} category is a category with a specified initial object $0$ and for which every finite coproduct exists. A \emph{bicartesian} category is a category that is both Cartesian and cocartesian.
 \end{definition}
 
-\begin{definition}A \emph{closed bi-Cartesian category} is a bicartesian category that is also a closed Cartesian category.
+\begin{definition}
+  A \emph{bicartesian closed category} is a bicartesian category that is also a Cartesian closed category.
 \end{definition}
 
-As with almost every structure, a category can be deduced is the one of the objects along with structure-preserving functors.
+As with almost every structure, a category can be deduced from these objects along with structure-preserving functors.
 
-\begin{definition}[Category of closed Fartesian categories]
-  We can define the \emph{category of closed Cartesian categories} $Cart$ that has as objects all small closed Cartesian categories, and as objects all functors that preserve the specified terminal, products and exponential objects.
+\begin{definition}[Category of Cartesian closed categories]
+  We can define the \emph{category of Cartesian closed categories} $\mathbf{CCart}$ that has as objects all small Cartesian closed categories, and as morphisms all functors that preserve the specified terminal, product, and exponential objects.
 \end{definition}
 
-The morphism of closed Cartesian categories are often called \emph{closed Cartesian functors.}
+The morphisms of Cartesian closed categories are often called \emph{Cartesian closed functors}.

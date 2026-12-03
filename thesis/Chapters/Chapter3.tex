@@ -2,13 +2,13 @@
 
 \chapter{$\lambda$-Calculus}
 \thispagestyle{empty}
-In this chapter we define the $\lambda$-calculus as a formal language of computation, and on this we shall define the concept of typing, ubiquitous in programming. The main references  for the general approach of this chapter are \cite{selinger2008lecture} and \cite{hindley2008lambda}. For the historical motivation for the development of the theory  we refer to \cite{cardone2006history}.  \\
+In this chapter we define the $\lambda$-calculus as a formal language of computation, and on this we shall define the concept of typing, ubiquitous in programming. The main references for the general approach of this chapter are \cite{selinger2008lecture} and \cite{hindley2008lambda}. For the historical motivation for the development of the theory we refer to \cite{cardone2006history}.
 
-In the 19th century, mathematicians developed the concept of function. In this time it was question whether two functions were the same. The most widespread view is the \emph{extensional} approach. This approach consider two functions to be the same whenever for the same input they have the same outputs. A function $f$ as a pairing of an X domain to an Y codomain. In other words, a function $f$ is seen as a pairing $f\subset X \times Y$.\\
+In the 19th century, mathematicians developed the concept of function. At that time, it was a question whether two functions were the same. The most widespread view is the \emph{extensional} approach. This approach considers two functions to be the same whenever, for the same input, they have the same output. A function $f$ is seen as a pairing of a domain $X$ to a codomain $Y$. In other words, a function $f$ is seen as a subset $f\subset X \times Y$.
 
-For example, let $p$ be a prime big enough, and let $f$ and $g$ be two endomorphisms of  $\mathbb{Z}/p\mathbb{Z}$. One could argue that the endomorphism of  $f(x)\to x^2$ is different to $g(x) \to \log_a a^{x+2}$. Despite having the same output for the same input, they are clearly different in \emph{complexity}, with complexity understood as the cost of computing a function. It even involve the resolution of a discrete logarithm, that is a highly non-trivial task. \\
+For example, let $p$ be a sufficiently large prime, and let $f$ and $g$ be two endomorphisms of $\mathbb{Z}/p\mathbb{Z}$. One could argue that the endomorphism $f(x)= x^2$ is different from $g(x) = \log_a a^{x^2}$. Despite having the same output for the same input, they are clearly different in \emph{complexity}, with complexity understood as the cost of computing a function. It even involves the resolution of a discrete logarithm, which is a highly non-trivial task.
 
-This view, in which not only is the result of the function important but how is that result obtained, is called the \emph{intensional} approach. In early 1930 mathematicians such as Church\cite{church1932set}, Gödel\cite{adams2011early} or Turing\cite{turing1938computable} started formalizing what is to be computable. Nowadays, after the wake of computation, the intensional approach have come to be as relevant as the extenisional approach.
+This view, in which not only the result of the function is important but also how that result is obtained, is called the \emph{intensional} approach. In the early 1930s, mathematicians such as Church~\cite{church1932set}, Gödel~\cite{adams2011early} or Turing~\cite{turing1938computable} started formalizing what it means to be computable. Nowadays, after the rise of computation, the intensional approach has come to be as relevant as the extensional approach.
 
 % (to the point on which correctness is often partially dropped to easy time complexity, for example \cite{hofmeister2002probabilistic}). \\
 
@@ -16,7 +16,7 @@ This view, in which not only is the result of the function important but how is 
 
 
 \section{Untyped $\lambda$-Calculus } \label{lambda-calc-untyped-section}
-We will start defining the most simple version of $\lambda$-calculus: untyped $\lambda$-calculus. Let us define some concepts:
+We start by defining the simplest version of $\lambda$-calculus: untyped $\lambda$-calculus. Let us define some concepts:
 
 
 \begin{enumerate}
@@ -27,7 +27,7 @@ We will start defining the most simple version of $\lambda$-calculus: untyped $\
 \item A language $L$ over $A$  is a subset of $A^*.$
 \end{enumerate}
 
-There are a lot of languages. For example, Spanish is a language, with a well-known alphabet $L$, with a proper subset of words over $L^*$. In the same fashion, we define $\lambda$-calculus as a formal language, defining its syntax, that is, what words are valid.
+There are many languages. For example, Spanish is a language, with a well-known alphabet $L$, and a proper subset of words over $L^*$. In the same fashion, we define $\lambda$-calculus as a formal language by defining its syntax, that is, which words are valid.
 
 
 \subsubsection{Syntax of untyped $\lambda$-calculus}
@@ -35,18 +35,18 @@ We start with the basic building blocks, which collectively form what is
 called the alphabet:
 
 \begin{itemize}
-\item We use $x, y, z,...$ to denote variables. As more variables are necessary sub-indexes will be used, up to countable many variables.
+\item We use $x, y, z, \dots$ to denote variables. When more variables are necessary, subindices will be used, up to countably many variables.
 \item We consider an abstract connector $\lambda$.
-\item Auxiliary, we consider the characters $".", "("$ and $")"$.
+\item As auxiliary symbols, we consider the characters ``$.$'', ``$($'' and ``$)$''.
 \end{itemize}
-Now, we are ready to formally define the untyped $\lambda$-calculus:
+Now we are ready to formally define the untyped $\lambda$-calculus:
 
-\begin{definition}[Syntax of Untyped $\lambda$-calculus (section 2.1 \cite{selinger2008lecture})]\label{def:untyped-lambda-calc}
+\begin{definition}[Syntax of Untyped $\lambda$-calculus (Section 2.1 of \cite{selinger2008lecture})]\label{def:untyped-lambda-calc}
   A $\lambda$-calculus term (sometimes called a formula) is defined inductively:
   \begin{itemize}
-  \item Every variable $x,y,z...$ is a valid formula.
-  \item If $A,B$ is a formula, then $AB$ is a valid formula.
-  \item If $A$ is a formula and $x$ is a variable, then $\lambda x.M$ is a valid formula.
+  \item Every variable $x,y,z,\dots$ is a valid formula.
+  \item If $A,B$ are formulas, then $AB$ is a valid formula.
+  \item If $M$ is a formula and $x$ is a variable, then $\lambda x.M$ is a valid formula.
   \end{itemize}
   The set of all variables is denoted by $\mathcal{V}$ and the set of all $\lambda$-formulas is denoted by $\Lambda$.
 \end{definition}
@@ -54,36 +54,36 @@ Now, we are ready to formally define the untyped $\lambda$-calculus:
   $\Lambda$ is countable.
 \end{remark}
 
-When dealing with formal languages we make use of similar inductive statements more often than not. we find it useful to introduce the Backus-Naur Form notation \cite{knuth1964backus}, BNF for short.  For this purpose, we shall find it useful BNF specification is a set of derivation rules, written as
+When dealing with formal languages we make use of similar inductive statements more often than not. We find it useful to introduce the Backus-Naur form notation \cite{knuth1964backus}, BNF for short. A BNF specification is a set of derivation rules, written as
 
-$$\operatorname{word1}, \operatorname{word2} ... ::= \operatorname{expression1} | \operatorname{expression2} |...,$$
+$$\operatorname{word}_1, \operatorname{word}_2, \dots ::= \operatorname{expression}_1 \mid \operatorname{expression}_2 \mid \cdots,$$
 
-where each $\operatorname{word}$ is a generic valid word from the language, and each  expression consists of a derived valid formulas. Expressions are separated by the vertical bar: $|$. For example, we can revisit definition \ref{def:untyped-lambda-calc} as follow:
+where each $\operatorname{word}$ is a generic valid word from the language, and each expression consists of derived valid formulas. Expressions are separated by the vertical bar: $\mid$. For example, we can revisit Definition~\ref{def:untyped-lambda-calc} as follows:
 
 \begin{definition}
   The formulas of  $\lambda$-calculus are built via the BNF:
   $$A,B ::= x\ |\ (AB)\ |\ (\lambda x.A) ,$$
-  where $x$ denote any variable in $\mathcal{V}$.
+  where $x$ denotes any variable in $\mathcal{V}$.
 \end{definition}
 \begin{remark}
   Note that, in this case, there is no need to specify the alphabet aside from the set $\mathcal{V}$.
 \end{remark}
 
-From this point on we know how the $\lambda$-terms are constructed. This point is better understood with some examples, using natural numbers.  We recommend to trust us in their existence, and use a naive intuition of what a natural is when  reading this examples. The notion of natural numbers is formalized in definition \ref{def:untyped-natural} and revisited in section \ref{section:natural-revisited}.\\
+From this point on we know how the $\lambda$-terms are constructed. This is better understood with some examples, using natural numbers. We ask the reader to trust their existence, and to use a naive intuition of what a natural number is when reading these examples. The notion of natural numbers is formalized in Definition~\ref{def:untyped-natural} and revisited in Section~\ref{section:natural-revisited}.
 
 \subsection{Reductions in untyped $\lambda$-calculus}
-Let us now explain the idea behind the formalism. Consider the expression $\lambda x.(x+1)$. This expression represents the idea of the function $f(x)=x+1$ that take a variable $x$ and return $x+1$. The formula $\lambda x.M$ is called the \emph{abstraction} of $M$.\\
+Let us now explain the idea behind the formalism. Consider the expression $\lambda x.(x+1)$. This expression represents the idea of the function $f(x)=x+1$ that takes a variable $x$ and returns $x+1$. The formula $\lambda x.M$ is called the \emph{abstraction} of $M$.
 
-From the notion of abstraction naturally arises the second one: \emph{application}. Consider terms $M  =\lambda x. x+1$ and $N = 3$. Then $MN = (\lambda x. x+1)(3)$ represents the application of $M$ to $N$. In untyped $\lambda$-calculus, $N$ can be any term. Thus for example, the term $\lambda f.\lambda g. fg$ just represent the composition of terms.   
+From the notion of abstraction naturally arises the second one: \emph{application}. Consider terms $M  =\lambda x. x+1$ and $N = 3$. Then $MN = (\lambda x. x+1)(3)$ represents the application of $M$ to $N$. In untyped $\lambda$-calculus, $N$ can be any term. Thus for example, the term $\lambda f.\lambda g. fg$ just represents the composition of terms.
 
 \begin{example} The term $$\lambda g.(\lambda f.(\lambda x. (gf)(x) )) (x+1)(x+2),$$
   can be understood as $(g\circ f) (x)$ where $g(x) = x+1$ and $f(x)=x+2$.
 \end{example}
 
-In a expression $M = (\lambda x. N)$ we say that the variable $x$ is \emph{bound} in $M$.
+In an expression $M = (\lambda x. N)$ we say that the variable $x$ is \emph{bound} in $M$.
 
 
-The idea of $\alpha$-equivalence, $=_{\alpha}$, is that expressions such as $\lambda x.x$ and $\lambda y.y$ are essentially the same. That is, we consider terms up to \emph{renaming} of variables. To formalise this, we have to formalize the concept of free and bound variables, and the concept of renaming.
+The idea of $\alpha$-equivalence, $=_{\alpha}$, is that expressions such as $\lambda x.x$ and $\lambda y.y$ are essentially the same. That is, we consider terms up to \emph{renaming} of variables. To formalize this, we have to formalize the concept of free and bound variables, and the concept of renaming.
 
 \begin{definition}
   We have a \emph{free variable} function $FV:\Lambda \to \mathcal{P}(\mathcal{V})$ defined recursively as:
@@ -98,36 +98,36 @@ The idea of $\alpha$-equivalence, $=_{\alpha}$, is that expressions such as $\la
 \begin{definition}
   We say that a term is \emph{closed} if it has no free variables.
 \end{definition}
-We can now define process of \emph{substitution}, and define a rename as a particular case. This process is the one behind the intuitive idea of evaluation. For example when we consider $(\lambda y. y^2+y)(4) = 4^2+4 = 20$ we are replacing the value of $x$ by the term $4$. 
+We can now define the process of \emph{substitution}, and define a renaming as a particular case. This process is the one behind the intuitive idea of evaluation. For example, when we consider $(\lambda y. y^2+y)(4) = 4^2+4 = 20$ we are replacing the variable $y$ by the term $4$.
 \begin{definition}\label{def:substition}
-  The substitution of $N$ for free occurrences of $x$ in $M$, denoted by $M[N/x]$ is defined recurrently in the structure of $\lambda$-terms by:
+  The substitution of $N$ for free occurrences of $x$ in $M$, denoted by $M[N/x]$ is defined recursively on the structure of $\lambda$-terms by:
   \begin{align*}
     x[N/x]& \equiv N,\\
     y[N/x]& \equiv y, &  \text{if } x\ne y&,\\
     (MP)[N/x]& \equiv (M[N/x])(P[N/x]),\\
     (\lambda x.M)[N/x] & \equiv \lambda x.M,\\
-    (\lambda y.M)[N/x] & \equiv \lambda y.(M[N/x]), & \text{if } x\ne y \text{ and } y \not \in FV(N)&,\\
+    (\lambda y.M)[N/x] & \equiv \lambda y.(M[N/x]), & \text{if } x\ne y \text{ and } y \notin FV(N)&,\\
     (\lambda y.M)[N/x] & \equiv \lambda y'.((M[y'/y])[N/x]), & \text{if } x\ne y \text{ and } y\in FV(N),\\
-          & & \text{ with } y' \not \in FV(N) \cup \{x\}&.
+          & & \text{ with } y' \notin FV(N) \cup \{x\}&.
   \end{align*}
-  When $N = y$ a variable we say that $[N/x] = [y/x]$ is a rename. 
+  When $N = y$ is a variable, we say that $[N/x] = [y/x]$ is a renaming.
 \end{definition}
 \begin{remark}
-  In equality $  (\lambda x.M)[N/x]  \equiv \lambda x.M,$ we remark that, although being both the variable $x$, no substitution is carried out as $x$ is bounded. This is called, \emph{non-capturing substitution}.
+  In the equality $(\lambda x.M)[N/x]  \equiv \lambda x.M,$ we remark that, although both variables are $x$, no substitution is carried out as $x$ is bound. This is called \emph{non-capturing substitution}.
 \end{remark}
 
 \begin{definition}
   We define the $\alpha$-equivalence $=_\alpha$ as the smallest congruence relation on $\Lambda$ such that:
-  $$\lambda x. M =_\alpha \lambda y. M[x/y], \qquad \forall y \in \mathcal{V} \backslash FV(M).$$
+  $$\lambda x. M =_\alpha \lambda y. M[y/x], \qquad \forall y \in \mathcal{V} \backslash FV(M).$$
 \end{definition}
-In other words is the congruence that consider every renaming of a bounded variable as equals. This type of property-oriented definition is commonplace in $\lambda$-calculus, as it allows for some synthetic and goal-oriented definition. 
+In other words, it is the congruence that considers every renaming of a bound variable as equal. This type of property-oriented definition is commonplace in $\lambda$-calculus, as it allows for a synthetic and goal-oriented definition.
 
 
 
-Using this same tool we are going to define the $\beta$-reduction. This is not going to be an equivalence implication, but rather a relationship. It abstracts the notion of  $(\lambda x. 2+x)(2)$  being computed as $4$. Formally:
+Using this same tool we are going to define the $\beta$-reduction. This is not going to be an equivalence relation, but rather a general relation. It abstracts the notion of $(\lambda x. 2+x)(2)$ being computed as $4$. Formally:
 
-\begin{definition}[Section 2.5 \cite{selinger2008lecture}]
-  We define the \emph{single-steps} $\beta$\emph{-reduction} as the smallest relationship $\to_\beta$ such that:%\footnote{Should i explain the notation ${A \over B}$}
+\begin{definition}[Section 2.5 of \cite{selinger2008lecture}]
+  We define the \emph{single-step} $\beta$\emph{-reduction} as the smallest relation $\to_\beta$ such that:%\footnote{Should i explain the notation ${A \over B}$}
   \begin{align*}
     &(\beta) \qquad\ \ \  \ {\ \over(\lambda x.M)N \to_\beta M[N/x]},\\
     &(\operatorname{cong}_1)\qquad\qquad{ M \to_\beta M' \over MN \to_\beta M'N },\\
@@ -137,16 +137,16 @@ Using this same tool we are going to define the $\beta$-reduction. This is not g
 \end{definition}
 
 \begin{remark}
-  In this definition we can see that rule $(\beta)$ is the main objective, while the others are necessary so that it maintain the structure.
+  In this definition we can see that rule $(\beta)$ is the main objective, while the others are necessary so that it maintains the structure.
 \end{remark}
 \begin{definition}
   We define the \emph{multiple-step} $\beta$\emph{-reduction} $\twoheadrightarrow_\beta$ as the reflexive, transitive closure of $\to_\beta$.
 \end{definition}
 \begin{definition}
-  We define the $\beta$-equivalence $=_\beta$ as the symmetric closure of $\twoheadrightarrow_\beta$.
+  We define the $\beta$-equivalence $=_\beta$ as the symmetric, reflexive, transitive closure of $\to_\beta$.
 \end{definition}
 
-Up to this point the focus of the system was to define an intensional language for computation. $\beta$-reduction encapsulates the concept of computation, where we have evaluation.
+Up to this point the focus of the system has been to define an intensional language for computation. The $\beta$-reduction encapsulates the concept of computation, that is, evaluation.
 
 % \begin{example}
 %   \begin{itemize}
@@ -155,20 +155,20 @@ Up to this point the focus of the system was to define an intensional language f
 % \end{example}
 
 
-Should we want to consider a way of having an extensional approach, for example, to generate normal forms for the terms, we would need more machinery. The $\eta$-equivalence provides us with the tools to consider $\lambda$-calculus in a extensional way. \\
+Should we want an extensional approach, for example, to generate normal forms for the terms, we would need more machinery. The $\eta$-equivalence provides us with the tools to consider $\lambda$-calculus in an extensional way.
 
 \begin{definition}
-  We define the single-step $\eta$-reduction $\to_\eta$ as the smallest relationship such that: 
+  We define the single-step $\eta$-reduction $\to_\eta$ as the smallest relation such that:
   \begin{align*}
-    &(\eta) \qquad\qquad \ \ \ \  \ {\ \over(\lambda x.Mx) \to_\eta M} \qquad \forall x \not  \in FV(M),\\
+    &(\eta) \qquad\qquad \ \ \ \  \ {\ \over(\lambda x.Mx) \to_\eta M} \qquad \forall x \notin FV(M),\\
     &(\operatorname{cong}_1)\qquad\qquad{ M \to_\eta M' \over MN \to_\eta M'N },\\
     &(\operatorname{cong}_2)\qquad\qquad{ N \to_\eta N' \over MN \to_\eta MN' },\\
-    &(\zeta) \qquad\qquad \ \  \ {M\to_\eta M' \over(\lambda x.M) \to_\eta \lambda x.M'}.\\
+    &(\zeta) \qquad\qquad \ \  \ {M\to_\eta M' \over(\lambda x.M) \to_\eta \lambda x.M'}.
   \end{align*}
-  Similarly, we define the multiple-step $\eta$-reduction $\twoheadrightarrow_\eta$ as the transitive reflexive closure of $\to_\eta$, and the $\eta$-equivalence $=_\eta$ as the symmetric closure of $\twoheadrightarrow_\eta$.
+  Similarly, we define the multiple-step $\eta$-reduction $\twoheadrightarrow_\eta$ as the transitive reflexive closure of $\to_\eta$, and the $\eta$-equivalence $=_\eta$ as the symmetric, reflexive, transitive closure of $\to_\eta$.
 \end{definition}
 \begin{definition}
-  We define the single-step $\beta\eta$-reduction $\to_{\beta\eta}$ as the union of $\to_\beta$ and $\to_\eta$.  We define the multiple-step $\beta\eta$-reduction $\twoheadrightarrow_{\beta\eta}$ as the transitive reflexive closure of $\to_{\beta\eta}$ and $=_{\beta\eta}$ ad the symmetric closure of $\twoheadrightarrow_{\beta\eta}$.
+  We define the single-step $\beta\eta$-reduction $\to_{\beta\eta}$ as the union of $\to_\beta$ and $\to_\eta$.  We define the multiple-step $\beta\eta$-reduction $\twoheadrightarrow_{\beta\eta}$ as the transitive reflexive closure of $\to_{\beta\eta}$ and $=_{\beta\eta}$ as the symmetric, reflexive, transitive closure of $\to_{\beta\eta}$.
 \end{definition}
 
 % \begin{proposition}
@@ -190,7 +190,7 @@ Should we want to consider a way of having an extensional approach, for example,
       \hline
       Name & Main rule & Equivalence \\
       \hline
-      $\alpha$ & $ (\lambda x. M) =_\alpha \lambda y. M[x/y]$& Yes\\
+      $\alpha$ & $ (\lambda x. M) =_\alpha \lambda y. M[y/x]$& Yes\\
       $\beta$ & $(\lambda x.M)N \to_\beta M[N/x]$& No\\
       $\eta$ & ${\displaystyle (\lambda x.Mx) \to_\eta M }$& No\\
       \hline
@@ -202,44 +202,44 @@ Should we want to consider a way of having an extensional approach, for example,
 
 \subsection{Church-Rosser Theorem}
 
-This subsection we present an important result for $\lambda$-calculus: the \emph{Church-Rosser} theorem. The idea behind this theorem is to prove that every reduction (either $\beta$, $\eta$ or a mix) provide an unified sense of reduction. First, we present some definitions.
+This subsection we present an important result for $\lambda$-calculus: the \emph{Church-Rosser} theorem. The idea behind this theorem is to prove that every reduction (either $\beta$, $\eta$ or a mix) provides a unified sense of reduction. First, we present some definitions.
 
 \begin{definition}
-  Consider a relation $\to$ and let $\twoheadrightarrow$ be its reflexive transitive closure. We can define three relations:
+  Consider a relation $\to$ and let $\twoheadrightarrow$ be its reflexive transitive closure. We can define three properties:
 
   \begin{enumerate}
   \item The Church-Rosser Property: $$M\twoheadrightarrow N, M\twoheadrightarrow P \implies \exists Z : N\twoheadrightarrow Z, P\twoheadrightarrow Z.$$
   \item The Quasidiamond Property: $$M\to N, M\to P \implies \exists Z : N\twoheadrightarrow Z, P\twoheadrightarrow Z.$$
-  \item The Diamond Property : $$M\to N, M\to P \implies \exists Z : N\to Z,P\to Z$$
+  \item The Diamond Property: $$M\to N, M\to P \implies \exists Z : N\to Z,P\to Z.$$
   \end{enumerate}
 \end{definition}
 
 \begin{remark} 
-  Note that, while $3)\implies 1)$, it is not necessary that $2)\implies 1)$.
+  Note that, while $(3)\implies (1)$, it is not necessarily true that $(2)\implies (1)$.
 \end{remark}
 
 
-With this notation, we introduce the Church-Rosser Theorem, proved as done by Martin-Löf.
+With this notation, we introduce the Church-Rosser theorem, proved as done by Martin-Löf.
 
 \begin{theorem}[Church-Rosser]The reductions in untyped $\lambda$-calculus satisfy the following properties:\label{theo:church-rosser}
   \begin{enumerate}
-  \item $\twoheadrightarrow_{\beta\eta}$ satisfy the Church-Rosser property.
-  \item $\twoheadrightarrow_{\beta}$ satisfy the Church-Rosser property.
+  \item $\twoheadrightarrow_{\beta\eta}$ satisfies the Church-Rosser property.
+  \item $\twoheadrightarrow_{\beta}$ satisfies the Church-Rosser property.
   \end{enumerate}
 \end{theorem}
 
 
 
 
-We prove the theorem only for the $ \twoheadrightarrow_{\beta\eta}$ case. We refer to  \cite[Theorem 1.32]{hindley2008lambda} for a full proof for $\twoheadrightarrow_\beta$. he first step in the proof is going to be an alternative definition of $\toheadrightarrow_{\beta\eta}$ as a completion of the new reduction $\triangleright$.
+We prove the theorem only for the $ \twoheadrightarrow_{\beta\eta}$ case. We refer to  \cite[Theorem 1.32]{hindley2008lambda} for a full proof for $\twoheadrightarrow_\beta$. The first step in the proof is going to be an alternative definition of $\twoheadrightarrow_{\beta\eta}$ as a completion of the new reduction $\triangleright$.
 \begin{definition}[parallel one-step reduction]
-  We define the parallel one-step reduction  $\triangleright$ as the smallest relationship such that,\\
+  We define the parallel one-step reduction  $\triangleright$ as the smallest relation such that,
   \begin{align*}
     (1)&& {\displaystyle \over x \triangleright x}\qquad\qquad\qquad\qquad\qquad\\
     (2)&& { M \triangleright M'\qquad N\triangleright N'  \over MN \triangleright M'N' }\qquad\qquad\qquad\ \  \ \\
     (3)&&{M \triangleright M' \over(\lambda x.M) \triangleright \lambda x.M'}\qquad\qquad\qquad\qquad\\
     (4)&& {M \triangleright M'\qquad N \triangleright N' \over (\lambda x.M)N \triangleright M'[N'/x]}\qquad\qquad\qquad\\
-    (5)&& {\ M\triangleright M'\over(\lambda x.Mx) \triangleright M'} \qquad \forall x \not  \in FV(M)\qquad
+    (5)&& {\ M\triangleright M'\over(\lambda x.Mx) \triangleright M'} \qquad \forall x \notin FV(M)\qquad
   \end{align*}
 
 
@@ -250,30 +250,30 @@ We prove the theorem only for the $ \twoheadrightarrow_{\beta\eta}$ case. We ref
 \begin{lemma}[Characterization of $\triangleright$]\label{lemma:cr1}
   Let $M,M'$ be terms, then:
   \begin{enumerate}
-  \item $M\to_{\beta\eta} M'\implies M \triangleright M'$
-  \item $M\triangleright M'\implies M \twoheadrightarrow_{\beta\eta} M'$
+  \item $M\to_{\beta\eta} M'\implies M \triangleright M'$.
+  \item $M\triangleright M'\implies M \twoheadrightarrow_{\beta\eta} M'$.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
   \begin{enumerate}
-  \item  We  apply induction on the structure of $\to_{\beta\eta}$. That is, we know that $\to_{\beta\eta}$ have to be constructed following a series of rules. We are going to use induction on the last rule used. Therefore we conclude  every rule use for $\M \to_{\beta\eta} M'$ implies $M \triangleright M'$. At every point, $x$ denote some variable, and $M,N,M',N',P,Q,Q'$ denote some term.
+  \item  We apply induction on the structure of $\to_{\beta\eta}$. That is, we know that $\to_{\beta\eta}$ has to be constructed following a series of rules. We are going to use induction on the last rule used. Therefore we conclude that every rule used for $M \to_{\beta\eta} M'$ implies $M \triangleright M'$. At every point, $x$ denotes some variable, and $M,N,M',N',P,Q,Q'$ denote some terms.
 
     \begin{itemize}
-    \item[($\beta$)] In this case, then $M=(\lambda x.Q)M$ and $M' = Q[N/x]$. Then using (4) $M \triangleright M'$.
-    \item[($\eta$)] In this case, then $M=(\lambda x.Qx)$ and $M' = Q$. Then using (5) $M \triangleright M'$.
-    \item[($\operatorname{cong}_1$)] In this case, then $M=PQ$ and $M' = PQ'$ for some $Q\to_{\beta\eta} Q'$. Using induction we get $Q\triangleright Q'$ and using (5) $M \triangleright M'$. 
+    \item[($\beta$)] In this case $M=(\lambda x.Q)N$ and $M' = Q[N/x]$. Then using (4) $M \triangleright M'$.
+    \item[($\eta$)] In this case $M=(\lambda x.Qx)$ and $M' = Q$. Then using (5) $M \triangleright M'$.
+    \item[($\operatorname{cong}_1$)] In this case $M=PQ$ and $M' = PQ'$ for some $Q\to_{\beta\eta} Q'$. Using induction we get $Q\triangleright Q'$ and using (2) $M \triangleright M'$.
     \item[($\operatorname{cong}_2$)]  Analogous.
-    \item[($\zeta$)] In this case, then $M=\lambda x.Q$ and $M' = \lambda x.Q'$ for some $Q\to_{\beta\eta} Q'$. Using induction we get $Q\triangleright Q'$ and using (3) $M \triangleright M'$.  
+    \item[($\zeta$)] In this case $M=\lambda x.Q$ and $M' = \lambda x.Q'$ for some $Q\to_{\beta\eta} Q'$. Using induction we get $Q\triangleright Q'$ and using (3) $M \triangleright M'$.  
     \end{itemize}
 
-  \item Similarly, every possible in which $M\triangleright M'$ rule derive in  $M \twoheadrightarrow_{\beta\eta} M'$:
+  \item Similarly, consider every possible rule deriving $M\triangleright M'$, and show that it gives $M \twoheadrightarrow_{\beta\eta} M'$:
     \begin{itemize}
     \item[(1)] By reflexivity of $ \twoheadrightarrow_{\beta\eta}$.
     \item[(2)] By $\operatorname{cong}_1,\operatorname{cong}_2$ in either definition of $\to_\beta$ and $\to_\eta$.
     \item[(3)] By $\zeta$ in either definition of $\to_\beta$ and $\to_\eta$.
     \item[(4)] Then we have $(\lambda x.M)N \triangleright M'[N'/x]$ with $M \triangleright M'\qquad N \triangleright N'$. By induction $M \twoheadrightarrow_{\beta\eta} M'$ and $N \twoheadrightarrow_{\beta\eta} N'$. By transitive closure:
       $$(\lambda x.M)N \twoheadrightarrow_{\beta\eta}(\lambda x.M')N \twoheadrightarrow_{\beta\eta} (\lambda x.M')N' \twoheadrightarrow_{\beta\eta} (M')[N'/x].$$
-    \item[(5)] Then we have $(\lambda x.Mx) \triangleright M'$, for some $M\triangleright M'$ and for some $x \not  \in FV(M)$. Finish using $(\operatorname{cong}_2)$ and $\eta$.
+    \item[(5)] Then we have $(\lambda x.Mx) \triangleright M'$, for some $M\triangleright M'$ and for some $x \notin FV(M)$. Finish using $(\operatorname{cong}_1)$ and $\eta$.
     \end{itemize}
 
   \end{enumerate}
@@ -283,18 +283,18 @@ We prove the theorem only for the $ \twoheadrightarrow_{\beta\eta}$ case. We ref
 \begin{lemma}[Substitution Lemma]If $M \triangleright M'$ and $U \triangleright U'$ , then $M [U/y] \triangleright M' [U' /y]$.\label{lemma:overconstrains}
 \end{lemma}
 \begin{proof}
-  We have defined in definition \ref{def:substition} a capture-avoiding substitution, in the sense that we do not let bound variable to be substituted. Similarly to previous lemma, we proceed by induction, studying the last rule applied. The induction is proceed on the rules applied to $M\triangleright M'$.
+  We have defined in Definition~\ref{def:substition} a capture-avoiding substitution, in the sense that we do not let bound variables be substituted. Similarly to the previous lemma, we proceed by induction, studying the last rule applied. The induction is done on the rules applied to $M\triangleright M'$.
 
   \begin{itemize}
   \item[(1)] In this case $M=M'=x$. If $x\ne y$ the substitution does not alter $M$ so we have finished. If $x = y$, the term is only $U\triangleright U'$, that we know by hypothesis.
-  \item[(2)] In this case $M=NP, M'=P'N'$ for some terms $N,N',P,P'$ such that $N\triangleright N'$, $P\triangleright P'$. Proceed by induction on these implications and apply (2).
-  \item[(3)] In this case $M=\lambda x.N$ and $M=\lambda x.N'$, for some $N\triangleright N'$. Apply induction on $N$ and end by (3).
-  \item[(4)] Then we have $(\lambda x.M)N \triangleright M'[N'/x]$ with $M \triangleright M'$ and $N \triangleright N'$. By induction on both of the relationship, and applying (4).
-  \item[(5)] Then we have $(\lambda x.Mx) \triangleright M'$, for some $M\triangleright M'$ and for some $x \not  \in FV(M)$. Finish using induction on $M\triangleright M'$ and by (5).
+  \item[(2)] In this case $M=NP, M'=N'P'$ for some terms $N,N',P,P'$ such that $N\triangleright N'$, $P\triangleright P'$. Proceed by induction on these implications and apply (2).
+  \item[(3)] In this case $M=\lambda x.N$ and $M'=\lambda x.N'$, for some $N\triangleright N'$. Apply induction on $N$ and end by (3).
+  \item[(4)] Then we have $(\lambda x.M)N \triangleright M'[N'/x]$ with $M \triangleright M'$ and $N \triangleright N'$. By induction on both of the relations, and applying (4).
+  \item[(5)] Then we have $(\lambda x.Mx) \triangleright M'$, for some $M\triangleright M'$ and for some $x \notin FV(M)$. Finish using induction on $M\triangleright M'$ and by (5).
   \end{itemize}
 \end{proof}
 
-While the proof is rather straightforward, one can see that it does require induction, and thus the length of it. 
+While the proof is rather straightforward, one can see that it does require induction, and thus its length.
 
 \begin{definition}[Maximal parallel one-step reduction]
   Given a term $M$, the \emph{maximal parallel one-step reduction} $M^*$ is defined inductively:
@@ -317,36 +317,36 @@ While the proof is rather straightforward, one can see that it does require indu
   \begin{itemize}
 
   \item[(1)] In this case $M=M'=x$. Then $M^*=x$.
-  \item[(2)] In this case $M=NP, M'=P'N'$ for some terms $N,N',P,P'$ such that $N\triangleright N'$, $P\triangleright P'$.
+  \item[(2)] In this case $M=NP, M'=N'P'$ for some terms $N,N',P,P'$ such that $N\triangleright N'$, $P\triangleright P'$.
     \begin{itemize}
-    \item If $NP$ is not a $\beta$-reduction, then $M^* = P^*N^*$ and we can use the  induction hypothesis on $N^*$ and $P^*$ and (2).
-    \item If $NP$ is a $\beta$-reduction, then $N = \lambda x. Q$, thus $M^* = Q^*[N^*/x]$. $P = \lambda x.Q$ and $P \triangleright P'$ could be derived using congruence to $\lambda$-abstraction (2) or extensionality (5). In the first case use induction on $Q$ and (4). On the second case $Q=Rx$, use induction on $R$, and apply substitution lemma.
+    \item If $NP$ is not a $\beta$-reduction, then $M^* = N^*P^*$ and we can use the induction hypothesis on $N^*$ and $P^*$ and (2).
+    \item If $NP$ is a $\beta$-reduction, then $N = \lambda x. Q$, thus $M^* = Q^*[P^*/x]$. The relation $N \triangleright N'$ could be derived using congruence to $\lambda$-abstraction (3) or extensionality (5). In the first case use induction on $Q$ and (4). In the second case $Q=Rx$, use induction on $R$, and apply the substitution lemma.
     \end{itemize}
 
     Proceed by induction on these implications and apply (2).
-  \item[(3)] In this case $M=\lambda x.N$ and $M=\lambda x.N'$, for some $N\triangleright N'$. If $M$ is not an $\eta$-reduction, then use induction hypothesis and finish with (3). Otherwise we have that $N = Py$, and distinguish two cases on the last rule applied to $N$:
+  \item[(3)] In this case $M=\lambda x.N$ and $M'=\lambda x.N'$, for some $N\triangleright N'$. If $M$ is not an $\eta$-reduction, then use induction hypothesis and finish with (3). Otherwise we have that $N = Py$, and distinguish two cases on the last rule applied to $N$:
     \begin{itemize}
-    \item[(2)\to (3)]\footnote{Notation $(2)\to (3)$ means that the last to step in the reduction has been $(2)$ and $(3)$.} Then apply induction hypothesis to $P$ and end using (5).
-    \item[(4)\to (3)] We have that $N = P = \lambda y.Q \triangleright N' = Q'[x/y]$. Apply induction hypothesis using that $M ' = \lambda x.N' = \lambda x.Q'[x/y] = \lambda y. Q'$.
+    \item[$(2)\to (3)$]\footnote{Notation $(2)\to (3)$ means that the last two steps in the reduction have been $(2)$ and $(3)$.} Then apply induction hypothesis to $P$ and end using (5).
+    \item[$(4)\to (3)$] We have that $N = P = \lambda y.Q \triangleright N' = Q'[x/y]$. Apply induction hypothesis using that $M ' = \lambda x.N' = \lambda x.Q'[x/y] = \lambda y. Q'$.
     \end{itemize}
-  \item[(4)] Then we have $(\lambda x.P)N \triangleright P'[N'/x]$ with $P \triangleright P'$ and $P \triangleright P'$. The result follows by the substitution lemma \ref{lemma:overconstrains}.
-  \item[(5)] Then we have $(\lambda x.Px) \triangleright P'$, for some $P\triangleright P'$ and for some $x \not  \in FV(P)$. Finish using induction on 
+  \item[(4)] Then we have $(\lambda x.P)N \triangleright P'[N'/x]$ with $P \triangleright P'$ and $N \triangleright N'$. The result follows by the Substitution Lemma~\ref{lemma:overconstrains}.
+  \item[(5)] Then we have $(\lambda x.Px) \triangleright P'$, for some $P\triangleright P'$ and for some $x \notin FV(P)$. Finish using induction on $P\triangleright P'$ and (5).
   \end{itemize}
 \end{proof}
 
 
-\begin{proof}[Proof of Theorem \ref{theo:church-rosser}]   If a relation $\to$ satisfy the diamond property, its reflexive and transitive closure $\twoheadrightarrow$ satisfy the Church-Rosser property. As a consequence of lemma \ref{lemma:cr2}, we know that $\triangleright$ satisfy the diamond property.  By lemma \ref{lemma:cr1} we know that the reflexive and transitive closure of $\triangleright$ is $\twoheadrightarrow_{\beta\eta}$.
+\begin{proof}[Proof of Theorem~\ref{theo:church-rosser}] If a relation $\to$ satisfies the diamond property, its reflexive and transitive closure $\twoheadrightarrow$ satisfies the Church-Rosser property. As a consequence of Lemma~\ref{lemma:cr2}, we know that $\triangleright$ satisfies the diamond property. By Lemma~\ref{lemma:cr1} we know that the reflexive and transitive closure of $\triangleright$ is $\twoheadrightarrow_{\beta\eta}$.
 \end{proof}
 
-Now let take a moment to comment on the usefulness of each reduction. We can say that $\beta$ reduction is the soul of computation  while $\eta$ is useful to cleanup the results.  This can be used to define \emph{normal} forms for untyped $\lambda$-terms. More infomation on normalization can be found on \cite[Section 7]{selinger2008lecture} and \cite{baader1999term}. \\
+Now let us take a moment to comment on the usefulness of each reduction. We can say that $\beta$-reduction is the soul of computation, while $\eta$-reduction is useful to clean up the results. This can be used to define \emph{normal} forms for untyped $\lambda$-terms. More information on normalization can be found in \cite[Section 7]{selinger2008lecture} and \cite{baader1999term}.
 
 
 \subsection{Fixed points and Programming}
-This section is an interlude. We will stop analyzing for a while the theoretical properties of lambda calculus. Instead, in this section we will ponder upon how lambda calculus actually captures the notion of programming. In particular, we explain how to define the basic rudiments for programming in untyped $\lambda$-calculus. In particular, we explain how to define, for example, a booleans, an integer type and a recursion operator, thus showing the computational potential of recursively enumerable languages. Let us start with the booleans.
+This section is an interlude. We will stop analyzing for a while the theoretical properties of $\lambda$-calculus. Instead, in this section we will ponder how $\lambda$-calculus actually captures the notion of programming. In particular, we explain how to define the basic rudiments for programming in untyped $\lambda$-calculus. Moreover, we explain how to define, for example, the Booleans, a natural number type and a recursion operator, thus showing the computational potential of recursively enumerable languages. Let us start with the booleans.
 
-\begin{definition}[Boolean in untyped $\lambda$-calculus] \label{def:untyped-natural} 
-  We define the two values $T$ and $F$, usually referred to as true and false, as:
-  $$\operatorname{True} = \lambda xy.z,\qquad    \operatorname{False} = \lambda xy.z.$$
+\begin{definition}[Booleans in untyped $\lambda$-calculus] \label{def:untyped-booleans}
+  We define the two values $\operatorname{True}$ and $\operatorname{False}$, usually referred to as true and false, as:
+  $$\operatorname{True} = \lambda xy.x,\qquad    \operatorname{False} = \lambda xy.y.$$
 
   We also define the operations:
   \begin{align*}
@@ -356,24 +356,24 @@ This section is an interlude. We will stop analyzing for a while the theoretical
   \end{align*}
 \end{definition}
 
-We can check that this construction left us with the basis of a boolean logic, after checking the truth values of the different operations provided. This definition of truth value is really convenient, as it allow us to easily implement control flow of programs.
+We can check that this construction leaves us with the basis of a Boolean logic, after checking the truth values of the different operations provided. This definition of truth value is really convenient, as it allows us to easily implement control flow of programs.
 
 \begin{definition}
-  We define the $\operatorname{If} = \lambda x.x$.  
+  We define $\operatorname{If} = \lambda x.x$.
 \end{definition}
 
-We can see that in this case, $\operatorname{If} \operatorname{True} M N = M$ and $\operatorname{If} \operatorname{False} M N = N$. This construction is very natural and widely used in computer programs.\\
+We can see that in this case, $\operatorname{If} \operatorname{True} M N = M$ and $\operatorname{If} \operatorname{False} M N = N$. This construction is very natural and widely used in computer programs.
 
-Next, we will define Naturals number. 
+Next, we define the natural numbers.
 
 \begin{definition}[Natural numbers in untyped $\lambda$-calculus] \label{def:untyped-natural} 
-  Let $f,x$ be fixed $\lambda$-terms, and write $f^nx = f(f(f(...(f(x))...)))$. Then, for each $n \in \mathbb N$, we define the \emph{nth Church numeral} as $\overline n=\lambda f x.f^nx$.
+  Let $f,x$ be fixed $\lambda$-terms, and write $f^nx = f(f(f(\dots(f(x))\dots)))$. Then, for each $n \in \N$, we define the \emph{$n$th Church numeral} as $\overline n=\lambda f x.f^nx$.
 \end{definition}
 \begin{remark}
-  We abuse the notation with $\lambda f x.f^nx$, which mean $\lambda f.\lambda x.f^nx$
+  We abuse the notation with $\lambda f x.f^nx$, which means $\lambda f.\lambda x.f^nx$.
 \end{remark}
 
-Finally, we consider the notion of recursive function. This is done with a elegant artefact, based on an idea of fixed points. Let's begin:
+Finally, we consider the notion of recursive function. This is done with an elegant artifact, based on the idea of fixed points. Let us begin:
 
 
 
@@ -381,18 +381,18 @@ Finally, we consider the notion of recursive function. This is done with a elega
   For every term $F$ in untyped $\lambda$-calculus, there is a fixed point.
 \end{theorem}
 \begin{proof}
-  Let $A=\lamdba xy.y(xxy)$ and $\Theta =AA$. Then, for every $\lambda$-term $F$ we have that $N=\theta F = FN$, thus being a fixed point. In fact:
+  Let $A=\lambda xy.y(xxy)$ and $\Theta =AA$. Then, for every $\lambda$-term $F$ we have that $N=\Theta F = FN$, thus being a fixed point. In fact:
   \begin{align*}
     N = \Theta F = AAF = (\lambda xy.y(xxy))AF \twoheadrightarrow_\beta F(AAF) = F(\Theta F) = FN.
   \end{align*}
 \end{proof}
-The proof of this theorem led to a new definition:
+The proof of this theorem leads to a new definition:
 
 \begin{definition}
   The term $\Theta$ used in the previous theorem is called \emph{Turing fixed point combinator}.
 \end{definition}
 
-This existence of fixed point theorem is really useful, as we can now define \emph{recursion}. The idea is to define a function as a term with itself as a parameters and proceed to evaluate a fixed point. Let us first present an example.
+The existence of fixed points is really useful, as we can now define \emph{recursion}. The idea is to define a function as a term with itself as a parameter and proceed to evaluate a fixed point. Let us first present an example.
 
 \begin{definition}
   We define the terms:
@@ -400,9 +400,8 @@ This existence of fixed point theorem is really useful, as we can now define \em
     \operatorname{add} &= \lambda nm f x.nf (mf x),\\
     \operatorname{mult} &= \lambda nm f.n(mf),\\
     \operatorname{iszero} &= \lambda nxy.n(\lambda z.y)x,\\
-    \operatorname{predecesor} &=\lambda n.\lambda f.\lambda x. n (\lambda g.\lambda h. h (g f)) (\lambda u.x) (\lambda u.u). 
+    \operatorname{pred} &=\lambda n.\lambda f.\lambda x. n (\lambda g.\lambda h. h (g f)) (\lambda u.x) (\lambda u.u).
   \end{align*}
-  
 \end{definition}
 Suppose that we want to define the factorial. We want that:
 $$\operatorname{fact} n = \operatorname{If}(\operatorname{iszero} n)(1)(\operatorname{mult}(n)(\operatorname{fact} (\operatorname{pred}(n))),$$
@@ -411,14 +410,14 @@ $$\lambda f. \lambda n.\operatorname{If}(\operatorname{iszero}n)(1)(\operatornam
 and thus $\operatorname{fact}=\Theta \lambda f.\lambda n. \operatorname{If}(\operatorname{iszero}n)(1)(\operatorname{mult}(n)(f (\operatorname{pred}(n)))$. In general:
 
 \begin{definition}
-  Given an stop condition $g$, an stop value $s$ and a recursive step $f$, we define the recursive term $F$ that computes $(g,s,f)$ as
+  Given a stop condition $g$, a stop value $s$ and a recursive step $f$, we define the recursive term $F$ that computes $(g,s,f)$ as
   $$F = \Theta \lambda f. \operatorname{If}(gn)(n)(f (\operatorname{pred}(n))$$
 \end{definition}
 
 \begin{remark}
 Another implementation of the fixed point operator is \emph{Curry's paradoxical fixed point operator}.  We define Curry's paradoxical fixed point operator $\operatorname{Y}$ as:
   $$\operatorname{Y}=\lambda f.(\lambda x.f(x x)) (\lambda x.f(x x)).$$
-This operator is used for the Curry's paradox \cite{sep-curry-paradox}.\\
+This operator is used for Curry's paradox \cite{sep-curry-paradox}.
 \end{remark}
 
 
@@ -444,17 +443,17 @@ This operator is used for the Curry's paradox \cite{sep-curry-paradox}.\\
 
 
 \section{Typed $\lambda$-Calculus}
-\emph{Typed $\lambda$-calculus} is a refinement of the untyped $\lambda$-calculus, on which the concept of typing is introduced. We are going to present three aproximation to simply typing: \emph{minimal simply typed }$\lambda$\emph{-calculus}, \emph{basic simply typed }$\lambda$\emph{-calculus} and \emph{extended simply typed }$\lambda$\emph{-calculus}. 
+\emph{Typed $\lambda$-calculus} is a refinement of the untyped $\lambda$-calculus, on which the concept of typing is introduced. We are going to present three approaches to simple typing: \emph{minimal simply typed }$\lambda$\emph{-calculus}, \emph{basic simply typed }$\lambda$\emph{-calculus} and \emph{extended simply typed }$\lambda$\emph{-calculus}. 
 
 \subsection{Definition}
 
-We synthesize the definitions of typing presented in \cite{lambek1988introduction} or \cite{selinger2008lecture}. We structure this definition in three steps: types, terms  and equations.
+We synthesize the definitions of typing presented in \cite{lambek1988introduction} or \cite{selinger2008lecture}. We structure this definition in three steps: types, terms and equations.
 
 
 \begin{definition}
   The types of basic simply typed $\lambda$-calculus are built via the BNF:
-  $$A,B ::= \iota |\ A\to B\ |\ A \times B  \ |\ 1.$$
-  where $\iota$ denote a basic type. 
+  $$A,B ::= \iota |\ A\to B\ |\ A \times B  \ |\ 1,$$
+  where $\iota$ denotes a basic type.
 \end{definition}
 \begin{remark}
   We usually refer to the basic simply typed $\lambda$-calculus just as simply typed $\lambda$-calculus.
@@ -463,7 +462,7 @@ We synthesize the definitions of typing presented in \cite{lambek1988introductio
   We say that a term is closed if it has no free variables.
 \end{definition}
 \begin{remark}
-Let us have a word on the intuitive notion of $A\to B$. As it happens in sets, where we have that we can consider the sets of functions between two set, here we can consider the type of function between two types. This types are called \emph{function types}.\\
+Let us have a word on the intuitive notion of $A\to B$. As happens with sets, where we can consider the set of functions between two sets, here we can consider the type of functions between two types. These types are called \emph{function types}.
 \end{remark}
 
 % Lets start laying some bricks useful for the intuition. $\iota$ type is foundational type. We consider also the type $1$. Others author, such as \cite{lambek1988introduction} prefer to include a type for every natural. Nonetheless, we consider that we can repeat the construction realized in untyped lambda-calculus to consider this typing. \\
@@ -476,21 +475,21 @@ Let us have a word on the intuitive notion of $A\to B$. As it happens in sets, w
 
 \begin{definition}
   The \emph{raw terms} of basic simply typed $\lambda$-calculus are built via the BNF:
-  $$A,B ::= x\ |\ AB\ |\ \lambda x^t.A \ |\ \langle A,B \rangle\ |\ \pi_1A\ |\ \pi_2A\ |\ *.$$
-  where $x$ denote any variables, and $t$ denote any type. 
+  $$A,B ::= x\ |\ AB\ |\ \lambda x^t.A \ |\ \langle A,B \rangle\ |\ \pi_1A\ |\ \pi_2A\ |\ *,$$
+  where $x$ denotes any variable, and $t$ denotes any type.
 \end{definition}
 
 \begin{remark}
-  We avoid the meticulous redefinition of free and bounded variable and use the one that naturally translates from untyped $\lambda$-calculus as explained in Section \ref{lambda-calc-untyped-section}
+  We avoid the meticulous redefinition of free and bound variables and use the one that translates naturally from untyped $\lambda$-calculus, as explained in Section~\ref{lambda-calc-untyped-section}.
 \end{remark}
 
 
-The main difference with untyped calculus is that every bound variable has a type. That is, for the expression $(\lambda x^t.M)N$ to be coherent we require the term $N$ to be of type $t$. This led us to formulate some sort of condition to $N$ for being of type $t$.\\
+The main difference with untyped calculus is that every bound variable has a type. That is, for the expression $(\lambda x^t.M)N$ to be coherent we require the term $N$ to be of type $t$. This leads us to formulate some sort of condition on $N$ for being of type $t$.
 
-Nonetheless raw terms have some other meaningless terms, such as projections of a non-pair $\pi_1(\lambda x^t.x)$. We solve all this problems at once with the \emph {Typing rules}. This rules will restrict the semantics of terms. We start by defining \emph{typing context}.
+Nonetheless, raw terms include some meaningless terms, such as projections of a non-pair $\pi_1(\lambda x^t.x)$. We solve all these problems at once with the \emph{typing rules}. These rules will restrict the semantics of terms. We start by defining \emph{typing contexts}.
 
 \begin{definition}
-  We state by $M:t$  that a term $M$ is of type $t$. A typing context is a set of assumptions $\Gamma = \{x_1:A_1\}$, on which we assume each variable $x_i$ to be of type $A_i$.
+  We state by $M:t$  that a term $M$ is of type $t$. A typing context is a set of assumptions $\Gamma = \{x_1:A_1, \dots, x_n:A_n\}$, in which we assume each variable $x_i$ to be of type $A_i$.
 \end{definition}
 
 \begin{remark}
@@ -498,123 +497,123 @@ Nonetheless raw terms have some other meaningless terms, such as projections of 
 \end{remark}
 
 
-\begin{definition}[Typing Rules]\label{def:typing-rules}
+\begin{definition}[Typing rules]\label{def:typing-rules}
   We define the following typing rules, for each typing context $\Gamma$.
   \begin{itemize}
   \item Every variable is of the type marked by the context, namely:
-    $$  (var)\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i=  1,..,n.$$
-    In addition,  $*$ is of type 1.
+    $$  (\operatorname{var})\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i=  1, \dots, n.$$
+    In addition, $*$ is of type $1$.
     $$  (*)\qquad  {\displaystyle \over \Gamma\vdash *:1}.$$
 
   \item From a term of type $A\to B$ we can derive a term of type $B$ from a term of type $A$:
-    $$(app)\qquad  {\displaystyle \Gamma \vdash M:A\to B\qquad \Gamma \vdash N:A      \over \Gamma \vdash MN:B}.$$
+    $$(\operatorname{app})\qquad  {\displaystyle \Gamma \vdash M:A\to B\qquad \Gamma \vdash N:A      \over \Gamma \vdash MN:B}.$$
     Conversely, 
-    $$(abs)\qquad  {\displaystyle \Gamma, x: A\vdash M: B  \over \Gamma \vdash \lambda x^A.m:A\to B}.$$
-  \item The projections takes types pairing to each typing:
+    $$(\operatorname{abs})\qquad  {\displaystyle \Gamma, x: A\vdash M: B  \over \Gamma \vdash \lambda x^A.M:A\to B}.$$
+  \item The projections take pairs to each of their component types:
     $$(\pi_i) \qquad {\displaystyle \Gamma\vdash M: A_1\times A_2 \over \Gamma \vdash \pi_i M: A_i},\qquad i=1,2,$$
     and conversely:
-    $$(pair) \qquad {\displaystyle \Gamma\vdash M: A\qquad \Gamma\vdash N: B \over \Gamma \vdash \langle M, N\rangle:  A\times B}.$$
+    $$(\operatorname{pair}) \qquad {\displaystyle \Gamma\vdash M: A\qquad \Gamma\vdash N: B \over \Gamma \vdash \langle M, N\rangle:  A\times B}.$$
   \end{itemize}
 \end{definition}
 
 
 
 \begin{remark}
-  Not every term can be typed, namely the two previous examples of bad-behaviour: $\pi_1(\lambda x^t. x)$ and $(\lambda x^t.M)N$ where $N$ is not of type $t$. Thus, in simply typed $\lambda$-calculus, we only work with typed terms.
+  Not every term can be typed, namely the two previous examples of bad behavior: $\pi_1(\lambda x^t. x)$ and $(\lambda x^t.M)N$ where $N$ is not of type $t$. Thus, in simply typed $\lambda$-calculus, we only work with typed terms.
 \end{remark}
 
 \begin{definition}
-  The terms of \emph{basic simply typed $\lambda$-calculus} is a raw typed $\lambda$-term that, together with a typing context of every variable, satisfies to be typed in the sense of definition \ref{def:typing-rules}.
+  The terms of \emph{basic simply typed $\lambda$-calculus} are the raw typed $\lambda$-terms that, together with a typing context of every variable, can be typed in the sense of Definition~\ref{def:typing-rules}.
 \end{definition}
 \begin{remark}
-  Typing rules are often called \emph{term-forming operation}. As the only terms that we consider here are those suitable to be typed. In this sense,  we can see these typing rules as rules to construct terms inductively.
+  Typing rules are often called \emph{term-forming operations}, as the only terms that we consider here are those suitable to be typed. In this sense, we can see these typing rules as rules to construct terms inductively.
 \end{remark}
 
-By assigning a type we mean assigning types to the free and bound variables. Further on, when talking about terms we will refer to simply type $\lambda$-terms. That is, to fix a context, we can define substitution just like we defined it on typed $\lambda$-calculus.
+By assigning a type we mean assigning types to the free and bound variables. Further on, when talking about terms we will refer to simply typed $\lambda$-terms. That is, once a context is fixed, we can define substitution just like we defined it for untyped $\lambda$-calculus.
 
 
 \subsection{Reductions in simply typed $\lambda$-calculus}
 
-To talk about Church-Rosser properties, we have to talk about reduction. Reductions in the typed lambda calculus are basically the same but for the additional structure added about we need to respect: 
+To talk about Church-Rosser properties, we have to talk about reduction. Reductions in the typed $\lambda$-calculus are basically the same, except for the additional structure that we need to respect:
 
-\begin{definition}[Section 2.5 \cite{selinger2008lecture}]
-  We define the \emph{single-step} $\beta$\emph{-reduction} as the smallest relationship $\to_\beta$ such that:
+\begin{definition}[Section 2.5 of \cite{selinger2008lecture}]
+  We define the \emph{single-step} $\beta$\emph{-reduction} as the smallest relation $\to_\beta$ such that:
   \begin{itemize}
   \item[]$(\beta)$: $ (\lambda x^t.M)N \to_\beta M[N/x]$.\\
   \item[]$(\beta_{\times,i})$: $\pi_i\langle M_1,M_2\rangle \to_\beta M_i$ for $i=1,2$.\\
   \item[]$(\operatorname{cong}_1)$: If $ M \to_\beta M'$ then $MN \to_\beta M'N$.\\
   \item[]$(\operatorname{cong}_2)$: If $ N \to_\beta N'$ then $ MN \to_\beta MN'$.\\
-  \item[]$(\zeta)$: If $M\to_\beta M'$ then $(\lambda x^t.M) \to_\beta \lambda x^t.M'$.\\
+  \item[]$(\zeta)$: If $M\to_\beta M'$ then $(\lambda x^t.M) \to_\beta \lambda x^t.M'$.
   \end{itemize}
-  We define the \emph{multiple-step} $\beta$\emph{-reduction} $\twoheadrightarrow_\beta$ as the reflexive, transitive closure of $\to_\beta$ and $\beta$-equality $=_\beta$ as the symmetric closure of $\twoheadrightarrow_\beta$.
+  We define the \emph{multiple-step} $\beta$\emph{-reduction} $\twoheadrightarrow_\beta$ as the reflexive, transitive closure of $\to_\beta$ and $\beta$-equality $=_\beta$ as the symmetric, reflexive, transitive closure of $\to_\beta$.
 \end{definition}
 
 \begin{definition}\label{def:eta_x}
-  We define the single-step $\eta$-reduction $\to_\eta$ as the smallest relationship such that: 
+  We define the single-step $\eta$-reduction $\to_\eta$ as the smallest relation such that:
   \begin{itemize}
-  \item[]$(\eta)$: $(\lambda x^t.Mx) \to_\eta M}$,para todo $ x \not  \in FV(M)$.\\
-\item[]$(\eta_1)$: $\langle\pi_1 M, \pi_2 M\rangle\to_\eta M$.\\
-\item[]$(\eta_\times)$: If $M:1$ then $M \to_\eta *$ . \\
+  \item[]$(\eta)$: $(\lambda x^t.Mx) \to_\eta M$, for all $x \notin FV(M)$.\\
+  \item[]$(\eta_\times)$: $\langle\pi_1 M, \pi_2 M\rangle\to_\eta M$.\\
+  \item[]$(\eta_1)$: If $M:1$ then $M \to_\eta *$.\\
 \item[]$(\operatorname{cong}_1)$: If $ M \to_\eta M'$ then $MN \to_\eta M'N$.\\
 \item[]$(\operatorname{cong}_2)$: If $ N \to_\eta N'$ then $ MN \to_\eta MN'$.\\
-\item[]$(\zeta)$: If $M\to_\eta M'$ then $(\lambda x.M) \to_\eta \lambda x.M'$.\\
-\end{itemize}
+\item[]$(\zeta)$: If $M\to_\eta M'$ then $(\lambda x^t.M) \to_\eta \lambda x^t.M'$.
+  \end{itemize}
 
-Similarly, we define the multiple-step $\eta$-reduction $\twoheadrightarrow_\eta$ as the transitive reflexive closure of $\to_\eta$, and the $\eta$-equivalence as the symmetric closure of $\twoheadrightarrow_\eta$.
+Similarly, we define the multiple-step $\eta$-reduction $\twoheadrightarrow_\eta$ as the transitive reflexive closure of $\to_\eta$, and the $\eta$-equivalence $=_\eta$ as the symmetric, reflexive, transitive closure of $\to_\eta$.
 \end{definition}
 
 \begin{remark} Note that we basically just add new rules so that $\beta$ and $\eta$ reductions match with the new syntax provided by the product.
 \end{remark} 
-We can now talk about about Church-Rosser.  Let us check that it does not hold. For example, if $x: A\times 1$ then we can consider $M=\langle \pi_1x, \pi_2x\rangle$. Because of the rule $\eta_1$, we have that $M \to_{\eta}\langle \pi_1 x, *\rangle$, but taking $\eta_\times$ into account we can check that $M \to_{\eta} x$. \\
+We can now talk about Church-Rosser. Let us check that it does not hold for $\eta$-reduction. For example, if $x: A\times 1$ then we can consider $M=\langle \pi_1x, \pi_2x\rangle$. Because of the rule $(\eta_1)$, we have that $M \to_{\eta}\langle \pi_1 x, *\rangle$, but taking $(\eta_\times)$ into account we can check that $M \to_{\eta} x$.
 
-Although the Church-Rosser property is not satisfied for $\eta$-reduction, it is satisfied for $\beta$-reduction. This has an important significance. Recall that $\beta$-reduction is an abstraction of the idea of computation, while $\eta$-reduction is an abstraction of the idea of equivalence. So, in a simply typed system, we can perform computations all with the same end, because of the Curh-Rosser property of $\beta$-reduction. We cannot do the same with $\eta$-reduction, thus having no universal normal forms.
+Although the Church-Rosser property is not satisfied for $\eta$-reduction, it is satisfied for $\beta$-reduction. This has an important significance. Recall that $\beta$-reduction is an abstraction of the idea of computation, while $\eta$-reduction is an abstraction of the idea of equivalence. So, in a simply typed system, we can perform computations that all reach the same end, because of the Church-Rosser property of $\beta$-reduction. We cannot do the same with $\eta$-reduction, thus having no universal normal forms.
 
 \subsection{Minimal and Expanded Typing}
 \subsubsection{Minimal Typing}
-The already explained $\lambda$-calculus can be reduced to a slimmer version. In fact, the only type truly necessary are the function types. We present it succinctly.
+The $\lambda$-calculus explained so far can be reduced to a slimmer version. In fact, the only types truly necessary are the function types. We present it succinctly.
 
 \begin{definition}
   The types of minimal simply typed $\lambda$-calculus are here built via the BNF:
   $$A,B ::= \iota |\ A\to B,$$
-  where $\iota$ denote a basic type. 
+  where $\iota$ denotes a basic type.
 \end{definition}
 
 
 
 \begin{definition}
-  The raw term of minimal simply typed $\lambda$-calculus are built via the BNF:
+  The raw terms of minimal simply typed $\lambda$-calculus are built via the BNF:
   $$A,B ::= x\ |\ AB\ |\ \lambda x^t.A,$$
-  where $x$ denote any variables, and $t$ denote any type. 
+  where $x$ denotes any variable, and $t$ denotes any type.
 \end{definition}
 
 
 
-\begin{definition}[Typing Rules]\label{def:typing-rules}
+\begin{definition}[Typing rules]\label{def:minimal-typing-rules}
   We define the following typing rules, for each typing context $\Gamma$.
   \begin{itemize}
   \item Every variable is of the type marked by the context, namely:
-    $$  (var)\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i=  1,..,n.$$
+    $$  (\operatorname{var})\qquad  {\displaystyle \over \Gamma \vdash x_i:A_i},\qquad  i=  1, \dots, n.$$
 
   \item From a term of type $A\to B$ we can derive a term of type $B$, from a term of type $A$:
-    $$(app)\qquad  {\displaystyle \Gamma \vdash M:A\to B\qquad \Gamma \vdash N:A      \over \Gamma \vdash MN:B}.$$
-    Conversely, we can deduce th
-    $$(abs)\qquad  {\displaystyle \Gamma, x: A\vdash M: B  \over \Gamma \vdash \lambda x^A.m:A\to B}.$$
+    $$(\operatorname{app})\qquad  {\displaystyle \Gamma \vdash M:A\to B\qquad \Gamma \vdash N:A      \over \Gamma \vdash MN:B}.$$
+    Conversely, we can deduce the type of an abstraction:
+    $$(\operatorname{abs})\qquad  {\displaystyle \Gamma, x: A\vdash M: B  \over \Gamma \vdash \lambda x^A.M:A\to B}.$$
   \end{itemize}
 \end{definition}
 
 \begin{definition}
-  The terms of minimal simply typed $\lambda$-calculus are the raw terms that are subject to being typed under a certain Type context.
+  The terms of minimal simply typed $\lambda$-calculus are the raw terms that are subject to being typed under a certain typing context.
 \end{definition}
 \begin{remark}
   We have simply trimmed the fundamental part of the basic definition.
 \end{remark}
 \subsubsection{Expanded Typing}
-In a different direction than minimal typing, expanded typing seeks to enlarge the definition of typing by considering the sum type. We can add to the definition of typing by considering the sum Type. The idea is to have two types $A$ and $B$ and be able to consider a term $\lambda x^{A+B}. x+1$. That is, we can consider two types to be acceptable by a function. 
+In a different direction than minimal typing, expanded typing seeks to enlarge the definition of typing by considering the sum type. The idea is to have two types $A$ and $B$ and be able to consider a term $\lambda x^{A+B}. x+1$. That is, we can consider two types to be acceptable by a function.
 
 \begin{definition}
   The types of expanded simply typed $\lambda$-calculus are built via the BNF:
-  $$A,B ::= \iota |\ A\to B\ |\ A \times B \ |\ A + B  \ |\ 1\ |\ 0.$$
-  where $\iota$ denote a basic type. 
+  $$A,B ::= \iota |\ A\to B\ |\ A \times B \ |\ A + B  \ |\ 1\ |\ 0,$$
+  where $\iota$ denotes a basic type.
 \end{definition}
 
 We proceed to define the raw typed $\lambda$-terms.
@@ -623,120 +622,118 @@ We proceed to define the raw typed $\lambda$-terms.
   The raw terms of expanded simply typed $\lambda$-calculus are built via the BNF:
   \begin{align*}
     A,B, C ::= x\ &|\ AB\ |\ \lambda x^t.A \ |\ \langle A,B \rangle\ |\ \pi_1A\ |\ \pi_2A\ |\ * \\
-                  &|\ \iin_1 A\ |\ \iin_2 A \ |\ \ccase A ; x^{t_1}.B\oo x^{t_2}.C \ |\ \square^t. 
+                  &|\ \iin_1 A\ |\ \iin_2 A \ |\ \ccase A ; x^{t_1}.B\oo x^{t_2}.C \ |\ \square^t.
   \end{align*}
-  where $x$ denote any variables, and $t$ denote any type. 
+  where $x$ denotes any variable, and $t$ denotes any type.
 \end{definition}
 
-The term $\ccase A ; x^{t_1}.B\oo x^{t_2}.C$ abstracts the idea of a function on  an union term behaves differently in each type that is included. In the typing laws we will see that it is necessary that the type returned by the application of a variable in a function of type union must always converge to the same type ($case$ rule).\\
+The term $\ccase A ; x^{t_1}.B\oo x^{t_2}.C$ abstracts the idea of a function on a union term that behaves differently on each type that is included. In the typing rules we will see that the type returned by the application of a variable in a function of sum type must always converge to the same type (rule $\ccase$).
 
-For this typing, three new rules are included for type derivation, in addition to the previously defined in \ref{def:typing-rules}:
-\begin{definition}[Typing Rules]
+For this typing, three new rules are included for type derivation, in addition to the previously defined in Definition~\ref{def:typing-rules}:
+\begin{definition}[Typing rules]
   We define the following typing rules, for each typing context $\Gamma$.
   \begin{itemize}
-  \item Every type is part of a union type including it:
+  \item Every type is part of a sum type including it:
     $$  (\iin_i)\qquad  {\displaystyle\Gamma \vdash M:A_i \over \Gamma \vdash \iin_i M:A_1+A_2},\qquad  i=  1,2.$$
-    Conversely, a term on a union must always have the same type after application.:
-    $$(\ccase) \qquad {\displaystyle \Gamma\vdash M: A+B\qquad \Gamma, x:A\vdash N: C\qquad \Gamma, x:B\vdash P: C \over \Gamma \vdash \ccase A ; x^{A}.M\oo x^{B}.P:C}.$$
-  \item The $\square^\cdot$ extract a term of any type from the void type.
+    Conversely, a term on a sum must always have the same type after application:
+    $$(\ccase) \qquad {\displaystyle \Gamma\vdash M: A+B\qquad \Gamma, x:A\vdash N: C\qquad \Gamma, x:B\vdash P: C \over \Gamma \vdash \ccase M ; x^{A}.N\oo x^{B}.P:C}.$$
+  \item The $\square^\cdot$ extracts a term of any type from the void type.
     $$  (\square)\qquad  {\displaystyle\Gamma \vdash M:0 \over \Gamma \vdash \square^A M:A}.$$
   \end{itemize}
 \end{definition}
 
-We have the same consideration as previously, so that only those being subject to typing will be considered terms. Unification of typing considerations also holds.
+The same consideration as before applies, so only those terms subject to typing will be considered. The unification of typing considerations also holds.
 \begin{definition}
-  The terms of expanded simply typed $\lambda$-calculus are the raw terms that are subject to being typed under a certain Type context.
+  The terms of expanded simply typed $\lambda$-calculus are the raw terms that are subject to being typed under a certain typing context.
 \end{definition}
 \subsubsection{Pure and impure typed $\lambda$-calculus}
 \label{section:pureandimpure}
-We have seen that a typing context can vary which terms are subject to be formed and which does not. This consideration will be important later in our discussion, when we consider the category of $\lambda$-calculus. In this sense, we can assume that, associated with each typing context, a different $\lambda$-computation is generated. This distinction inspires the following definition.
+We have seen that a typing context can vary which terms can be formed and which cannot. This consideration will be important later in our discussion, when we consider the category of $\lambda$-calculus. In this sense, we can assume that a different $\lambda$-calculus is generated by each typing context. This distinction inspires the following definition.
 
 
 \begin{definition}
-  A basic (resp. minimal, extended) $\lambda$-calculus is a triple $(\Xi, \Lambda, \Gamma)$ such that:
+  A basic (resp.\ minimal, extended) $\lambda$-calculus is a triple $(\Xi, \Lambda, \Gamma)$ such that:
   \begin{itemize}
-  \item $\Xi$ is the collection of types of the basic lambda-calculus (resp. minimal, extended),
-  \item $\Lambda$ is the collection of terms of the basic lambda-calculus (resp. minimal, extended),
+  \item $\Xi$ is the collection of types of the basic $\lambda$-calculus (resp.\ minimal, extended),
+  \item $\Lambda$ is the collection of terms of the basic $\lambda$-calculus (resp.\ minimal, extended),
   \item $\Gamma$ is a typing context,
   \end{itemize}
-  where all rules of basic the (resp. minimal, extended) $\lambda$-calculus are satisfied. When there
-  exist no more types and terms than those derived from the definition, and $\Gamma=\{\}$, it is called a \emph{pure basic (resp. minimal, extended) $\lambda$-calculus}.   
+  where all rules of the basic (resp.\ minimal, extended) $\lambda$-calculus are satisfied. When there
+  exist no more types and terms than those derived from the definition, and $\Gamma=\{\}$, it is called a \emph{pure basic (resp.\ minimal, extended) $\lambda$-calculus}.
 \end{definition}
 \begin{remark}
-  Often, in a $\lambda$-calculus, is usual to consider terms up to $\alpha\beta\eta$-equivalence. 
+  Often, in a $\lambda$-calculus, it is usual to consider terms up to $\alpha\beta\eta$-equivalence.
 \end{remark}
 
-The way to generate a new $\lambda$-calculus, is to add a new type $t$, (often, based on other types), and to create a (possibly abstract) new term $M$ with typing context $\Gamma = \{M:t\}$.
+The way to generate a new $\lambda$-calculus is to add a new type $t$ (often based on other types), and to create a (possibly abstract) new term $M$ with typing context $\Gamma = \{M:t\}$.
 \subsection{Unification of typing}
 
-We can consider two standards in typing: \emph{Church Style} and \emph{Curry Style}.
+We can consider two standards in typing: \emph{Church style} and \emph{Curry style}.
 \begin{itemize}
-\item Church style,  first shown in \cite{church1940formulation}, is an explicit system, as we do only consider expression with well defined types, in the same way that a function is consider with regard to it domain and codomain. In summary, the typing of a function is the first part of the definition of it, so you can define $f:(0,1)\to (0,1)$ and just then define $f(x)=1/x$. This domain is not it only a possible domain, but it what we choose it to be. 
-\item Curry style on the other hand, gain some of the notions of untyped $\lambda$-calculus and consider expression as function. To continue the real function analogy, it consider that the function $f(x)=x^2$ just exists, and one can check that it is well defined on $\R$. \\
+\item Church style, first shown in \cite{church1940formulation}, is an explicit system, as we only consider expressions with well-defined types, in the same way that a function is considered with regard to its domain and codomain. In summary, the typing of a function is the first part of its definition, so one can define $f:(0,1)\to (0,1)$ and only then define $f(x)=x^2$. This domain is not its only possible domain, but the one we choose it to be.
+\item Curry style, on the other hand, gains some of the notions of untyped $\lambda$-calculus and considers expressions as functions. To continue the real function analogy, it considers that the function $f(x)=x^2$ just exists, and one can check that it is well defined on $\R$.
 \end{itemize}
-More information about the typing style can be found on Chapters 10 and 11 of \cite{hindley2008lambda}. \\
+More information about the typing style can be found in Chapters 10 and 11 of \cite{hindley2008lambda}.
 
-Despite this apparent differences, both typing styles can be \emph{unified}. A unifier is a pair of substitutions that makes two type styles equal as typed templates. Such a unifier is based onta an algorithm based on type inference. This is instrumental to languages  as relevant as \texttt{python}, which works with implicit typed variables. How this algorithms for unification is shown in great detail in Chapter 9  of \cite{selinger2008lecture}. Due to this unification, we can consider only explicitely typed terms without any remorse.
+Despite these apparent differences, both typing styles can be \emph{unified}. A unifier is a pair of substitutions that makes two type styles equal as typed templates. Such a unifier is obtained by an algorithm based on type inference. This is instrumental to languages as relevant as \texttt{python}, which works with implicitly typed variables. How these algorithms for unification work is shown in great detail in Chapter 9 of \cite{selinger2008lecture}. Due to this unification, we can consider only explicitly typed terms without any remorse.
 
-\section{Curry-Howard bijection}
+\section{Curry-Howard Bijection}
 \subsection{Natural deduction}
-In this section we succinctly introduce the notation of propositional intuitionistic logic, in order to work with it further this Chapter. As we will discuss them in more depth the deduction system in next chapter, we spare our readers of yet another comprehensive introduction of the widely known intuitional propositional logic. Should it be required, more information of propositional logic can be found in, for example, \cite{marek2009introduction} and \cite{wadler2015propositions}. Natural deduction originally appeared in the works of \cite{gentzen1935untersuchungen}. In this section, we present it in its most general form. \\
+In this section we succinctly introduce the notation of propositional intuitionistic logic, in order to work with it in the rest of this chapter. As we will discuss deduction systems in more depth in the next chapter, we spare our readers yet another comprehensive introduction to the widely known propositional intuitionistic logic. Should it be required, more information on propositional logic can be found in, for example, \cite{marek2009introduction} and \cite{wadler2015propositions}. Natural deduction originally appeared in the works of \cite{gentzen1935untersuchungen}. In this section, we present it in its most general form.
 
-Throughout this section we replicate notations and process done when we defined typed $\lambda$-calculus. This is done purposely, as our aim is to prove an equivalence between both system. We start by considering the alphabet consisting a set of countable many variables $x,y,z,...$ as done previously in $\lambda$-calculus, together with two new symbols: $\top$ and $\bot$ 
+Throughout this section we replicate the notation and processes used when we defined typed $\lambda$-calculus. This is done purposely, as our aim is to prove an equivalence between both systems. We start by considering the alphabet consisting of countably many variables $x,y,z,\dots$ as done previously in $\lambda$-calculus, together with two new symbols: $\top$ and $\bot$.
 
 \begin{definition}
   The formulas of propositional intuitionistic logic are built via the BNF:
-  $$A,B ::= x |\ A\to B\ |\ A \land B \ |\ A \lor B \ |\ \top \ |\ \bot .$$
+  $$A,B ::= x |\ A\to B\ |\ A \land B \ |\ A \lor B \ |\ \top \ |\ \bot,$$
   where $x$ denotes any variable.
 \end{definition}
 
 
 
 
-Having the syntax done, is time to provide meaning. We want $\top$ to be the truth value. A formula is to be true is encoded in the formula $\top \to A$. Conversely, a formula is \emph{not-true} or \emph{false} (sometimes denoted as $\neg A$) is encoded as $ A \to \bot$. In addition, we want all the formulas from which we can derive certain to be true. For this we will define, analogously to the typing-contex from the previous chapter, what a \emph{truth-assumption} is and  what the rules of deduction are.
+Having the syntax done, it is time to provide meaning. We want $\top$ to be the truth value. A formula $A$ being true is encoded in the formula $\top \to A$. Conversely, a formula being \emph{not true} or \emph{false} (sometimes denoted as $\neg A$) is encoded as $A \to \bot$. In addition, we want all the formulas that can be derived from true formulas to be true. For this we will define, analogously to the typing context from the previous section, what a \emph{truth assumption} is and what the rules of deduction are.
 
 \begin{definition}
-  A truth-assumption is a set of variables $\Gamma = \{x_1,...,x_n\}$ that we assume to be true. An \emph{judgement} $\Gamma \vdash B$ states that from the truth assumption $\Gamma$, the formula $B$ can be deduced to be true. 
+  A truth-assumption is a set of variables $\Gamma = \{x_1,\dots,x_n\}$ that we assume to be true. A \emph{judgment} $\Gamma \vdash B$ states that from the truth assumption $\Gamma$, the formula $B$ can be deduced to be true. 
 \end{definition}
 
-Sometimes we can write a truth assumption $\Gamma, A_1, ..., A_n$, that will denote that additionally $A$ is assume to be true. As most times, we will only need a formula $A$ to be true or not without any interest on what exact variable configuration made this possible, so by abuse of notation we can consider $\Gamma = \{x_1, ..., x_n, A_1, ..., A_m\}$ to have both variables and formulas.  
-\begin{definition}[Deduction Rules]
-  We define the following deduction rules, for each truth assumption $\Gamma=\{x_1,...,x_n\}$.
+Sometimes we can write a truth assumption $\Gamma, A_1, \dots, A_n$, which denotes that additionally $A_1, \dots, A_n$ are assumed to be true. Most of the time, we will only need a formula $A$ to be true or not, without any interest in what exact variable configuration made this possible, so by abuse of notation we can consider $\Gamma = \{x_1, \dots, x_n, A_1, \dots, A_m\}$ to have both variables and formulas.
+\begin{definition}[Deduction rules]
+  We define the following deduction rules, for each truth assumption $\Gamma=\{x_1,\dots,x_n\}$.
   \begin{itemize}
   \item Every variable assumed to be true is true:
-    $$  (ax)\qquad  {\displaystyle \over \Gamma \vdash x_i},\qquad \forall i \in 1,..,n.$$
+    $$  (\operatorname{ax})\qquad  {\displaystyle \over \Gamma \vdash x_i},\qquad i = 1, \dots, n.$$
     In addition, $\top$ is always true:
     $$  (\top)\qquad  {\displaystyle \over \Gamma \vdash \top}.$$
   \item From a true formula $A\to B$ and a true formula $A$, $B$ can be derived:
     $$(\to_1)\qquad  {\displaystyle \Gamma \vdash A \to B\qquad \Gamma \vdash A      \over \Gamma \vdash B}.$$
-    Conversely, if assuming $A$ deduces $B$, then $A\to B$ is true.
+    Conversely, if assuming $A$ allows us to deduce $B$, then $A\to B$ is true.
     $$(\to_2)\qquad  {\displaystyle \Gamma, A \vdash B      \over \Gamma \vdash (A\to B)}.$$
     
-  \item The conjunction being true imply each element to be true:
-    $$(\land_1) \qquad {\displaystyle \Gamma\vdash A_1\land A_2 \over \Gamma \vdash A, \qquad \Gamma \vdash B },$$
+  \item A true conjunction implies that each element is true:
+    $$(\land_1) \qquad {\displaystyle \Gamma\vdash A_1\land A_2 \over \Gamma \vdash A_i },\qquad i=1,2,$$
     and conversely:
     $$(\land_2) \qquad {\displaystyle \Gamma\vdash A\qquad \Gamma\vdash B \over \Gamma \vdash  A \land B}.$$
-  \item An element being true implies the union being true:
-    $$  (\lor_1^i)\qquad  {\displaystyle\Gamma \vdash A_i \over \Gamma \vdash A_1+A_2},\qquad  i=  1,2.$$
-    Every type is part of a union type including it:
-    $$  (\lor_1^i)\qquad  {\displaystyle\Gamma \over \Gamma A_i  \vdash A_1+A_2},\qquad  i=  1,2.$$
-    conversely, A term on a union must always have the same type after application.:
+  \item An element being true implies the disjunction being true:
+    $$  (\lor_1^i)\qquad  {\displaystyle\Gamma \vdash A_i \over \Gamma \vdash A_1\lor A_2},\qquad  i=  1,2,$$
+    and conversely, if $C$ can be deduced from each of $A$ and $B$, then it can be deduced from $A\lor B$:
     $$(\lor_2) \qquad {\displaystyle \Gamma\vdash A\lor B\qquad \Gamma, A\vdash C\qquad \Gamma, B\vdash C \over \Gamma \vdash C}.$$
-  \item the \emph{ex falsum quodlibet} (i.e. everything is derivable from falsity)  holds:
+  \item The \emph{ex falso quodlibet} (i.e., everything is derivable from falsity) holds:
     $$  (\bot)\qquad  {\displaystyle\Gamma \vdash \bot \over \Gamma \vdash A},$$
-    for all term $A$.
+    for every formula $A$.
   \end{itemize}
 \end{definition}
 
 
 
-Note that we consider a logic without law of excluded middle. This approach, although somewhat demodé in modern mathematics, was highly popular at the beginning of the twentieth century. It sought to solve the problems of mathematical foundations, in particular the \emph{principle of explosion}. \\
+Note that we consider a logic without the law of excluded middle. This approach, although somewhat out of fashion in modern mathematics, was highly popular at the beginning of the twentieth century. It sought to solve the problems of mathematical foundations, in particular the \emph{principle of explosion}.
 
 
-To work with this logic, we usually work in the usual \emph{truth derivation}. That is to deduce a formula we use the previously introduced rules in other to see whether can they be derivated from the truth assumption. More often than not, we consider the empty assumption, therefore we are working with \emph{tautologies}.
+To work with this logic, we usually use \emph{truth derivations}. That is, to deduce a formula we use the previously introduced rules in order to see whether it can be derived from the truth assumption. More often than not, we consider the empty assumption, and therefore we are working with \emph{tautologies}.
 
 \begin{example}
-  We can consider the formula $F=((x\to y) \land (y\to z)) \to ((x \to z)$ and $\Gamma$ the empty assumption. Then we can deduce:
+  We can consider the formula $F=((x\to y) \land (y\to z)) \to (x \to z)$ and $\Gamma$ the empty assumption. Then we can deduce:
   \begin{align*}
     \Gamma=\{\}& \vdash    ((x\to y) \land (y\to z)) \to (x\to z),\\
     \Gamma=\{(x\to y)\land (y\to z)\} & \vdash    (x \to z),\\
@@ -751,8 +748,8 @@ To work with this logic, we usually work in the usual \emph{truth derivation}. T
 
 
 
-As a final note, the definitions of intuitionistic logic and $\lambda$-calculus introduced in this work are made to be matching but are not unique. For example, other sources such as  consider that the types of simply typed $\lambda$-calculus and consider only the types generated by:
-$$A,B ::= x |\ A\to B\ |\ A \land B \ |\ \top .$$
+As a final note, the definitions of intuitionistic logic and $\lambda$-calculus introduced in this work are made to match each other, but they are not unique. For example, other sources consider only the types of simply typed $\lambda$-calculus generated by:
+$$A,B ::= x |\ A\to B\ |\ A \land B \ |\ \top.$$
 
 This is called \emph{positive intuitionistic calculus}. In the next chapter we are going to define the concept of \emph{deduction system} and from it, grow into the different approaches to logic.
 
@@ -760,14 +757,14 @@ This is called \emph{positive intuitionistic calculus}. In the next chapter we a
 
 
 \subsection{Bijection}
-The first approach of $\lambda$-calculus to be seen as a deduction system was observed by Curry in 1934 \cite{curry1934functionality}, early in the development of this area and was completed by Howard in 1980 \cite{howard1980formulae}. \\% {\color{red} Añadir un poquito de introducción histórica que no cuesta na.}\\
+The first approach to see the $\lambda$-calculus as a deduction system was made by Curry in 1934 \cite{curry1934functionality}, early in the development of this area, and was completed by Howard in 1980 \cite{howard1980formulae}.
 
 
-Having already asked ourselves when does a term have a type, it is natural to arise the new question: given a type when does it exist a term of that type, This is in fact the fundamental idea of the Curry-Howard isomorphism. For example, considering whether it exists a term for the type$(A \times B) \to B$, is analogue to considering the formula $(A\land B)\to B$ to be a tautology. Moreover, the term $\lambda x^{A\times B}. \pi_2 x$ can be seen as a proof of the tautology! we have thus arrived at the dream of a constructivist mathematician: computational algorithms are demonstrations, and demonstrations are nothing but algorithms. Let us formalize this intuition.\\
+Having already asked ourselves when a term has a type, it is natural to ask the new question: given a type, when does a term of that type exist? This is in fact the fundamental idea of the Curry-Howard isomorphism. For example, considering whether there exists a term of type $(A \times B) \to B$ is analogous to considering whether the formula $(A\land B)\to B$ is a tautology. Moreover, the term $\lambda x^{A\times B}. \pi_2 x$ can be seen as a proof of the tautology. We have thus arrived at the dream of a constructivist mathematician: computational algorithms are demonstrations, and demonstrations are nothing but algorithms. Let us formalize this intuition.
 
 
-We can create a pairing between types of a simply typed lambda calculus and formulas of intuitionistic logic  by pairing variables with variables and types with formulas as described in table \ref{tabla:curry-f}:
-\begin{table}[!h]\label{tabla:curry-h}
+We can create a pairing between types of a simply typed $\lambda$-calculus and formulas of intuitionistic logic by pairing variables with variables and types with formulas as described in Table~\ref{tabla:curry-h}:
+\begin{table}[!h]
   \begin{center}
     \begin{tabular}{|l|c|c|}
       \hline
@@ -776,47 +773,47 @@ We can create a pairing between types of a simply typed lambda calculus and form
       Minimal     & Function type $\to$   & Implication $\to$  \\
       \hline 
       Basic      & Type 1 & $\top$ \\
-                  & Product type $\times$ & Conjuction $\land$ \\
+                  & Product type $\times$ & Conjunction $\land$ \\
       \hline
       Expanded   & Type 0 & $\bot$ \\
-                  & Sum type $+$     & Disjuction $\lor$ \\
+                  & Sum type $+$     & Disjunction $\lor$ \\
       \hline
     \end{tabular}
-    \caption*{\label{tab:table-name} Pairing of formulas and terms.}
+    \caption{Pairing of types and formulas.}\label{tabla:curry-h}
   \end{center}
 \end{table}
 
-And we can see that this pairing matches perfectly with the typying and deduction rules since: 
+And we can see that this pairing matches perfectly with the typing and deduction rules since: 
 
 \begin{itemize}
-\item We pair the concept of a formula being true with the concept of a type having a term. We formalize this by pairing truth assumption $\Gamma=\{A\}$ is with the typing context $\Gamma\vdash M:A$. 
-\item We can pair $(var)$ with $(ax)$ and $(*)$ with $(\top)$.
-\item We can pair $(app)$ with $(\to_1)$ and $(abs)$ with $(\to_2)$.
-\item We can pair $(\pi_i)$ with $(\land_1)$ and $(\land_2)$ with $(pair)$.
+\item We pair the concept of a formula being true with the concept of a type having a term. We formalize this by pairing the truth assumption $\Gamma=\{A\}$ with the typing judgment $\Gamma\vdash M:A$.
+\item We can pair $(\operatorname{var})$ with $(\operatorname{ax})$ and $(*)$ with $(\top)$.
+\item We can pair $(\operatorname{app})$ with $(\to_1)$ and $(\operatorname{abs})$ with $(\to_2)$.
+\item We can pair $(\pi_i)$ with $(\land_1)$ and $(\land_2)$ with $(\operatorname{pair})$.
 \item We can pair $(\iin_i)$ with $(\lor_1^i)$ and $(\lor_2)$ with $(\ccase)$.
 \item We can pair $0$ with $\bot$.
 \end{itemize}
 
 
-Finally, we pair the terms  with the truth derivations. Consider a term $M$ of type $C$ with associated formula $F$. By replacing each typing rule needed to deduce $M:C$  with the associated derivation rule, we can get a truth derivation, and conversely with a truth derivation of $F\to \top$ from $\Gamma=\{\}$.\\
+Finally, we pair the terms with the truth derivations. Consider a term $M$ of type $C$ with associated formula $F$. By replacing each typing rule needed to deduce $M:C$ with the associated derivation rule, we obtain a truth derivation, and conversely for a truth derivation of $F$ from $\Gamma=\{\}$.
 
 
 
-\section{Lambda calculus as a computation system}
-% TODO: Expand this section properly. 
-Around 1930, people start thinking about what does it mean for a function to be computable. There were three major answer to this question (section 4, \cite{cardone2006history}):
+\section{$\lambda$-Calculus as a Computation System}
+% TODO: Expand this section properly.
+Around 1930, people started thinking about what it means for a function to be computable. There were three major answers to this question (Section 4 of \cite{cardone2006history}):
 \begin{itemize}
-\item In 1930s Alonzo Church introduced the notion of $\lambda$-calculus, in which a function is computable if we can write it as a recursive-lambda term onto Church's numerals, that is, if we can deduce the result after a (hopefully finite) deduction steps.
+\item In 1930s Alonzo Church introduced the notion of $\lambda$-calculus, in which a function is computable if we can write it as a recursive $\lambda$-term acting on Church numerals, that is, if we can deduce the result after a (hopefully finite) number of deduction steps.
 \item Later, Alan Turing, who had previously been a doctoral student of Alonzo Church, developed the concept of the Turing machine, in which a function is computable if a tape machine with a limited set of operations is capable of reproducing it.
-\item Meanwhile, Gödel defined the computable function as the minimum set of function such that some properties (such as the existence of a successor function) are includes, and is closed under some operations. 
+\item Meanwhile, Gödel defined the computable functions as the minimal set of functions such that some properties (such as the existence of a successor function) are included, and which is closed under some operations.
 \end{itemize}
 
-The goal of this three mathematicians was to solve the Entscheidungsproblem\cite{hilbert1999principles}.\\
+The goal of these three mathematicians was to solve the Entscheidungsproblem~\cite{hilbert1999principles}.
 
-The interest for this type of problems was clear for the mathematical community as the goal was to propose an algorithm that solve every theorem and can be computed. The Church-Turing thesis fromally proved that these three independently generated notions were in fact equivalent\cite{copeland1997church}.\\
+The interest in this type of problem was clear to the mathematical community, as the goal was to propose an algorithm that could decide every theorem and be computed. It was formally proved that these three independently generated notions were in fact equivalent~\cite{copeland1997church}.
 
 
-This thesis is also formulated in a philosophical background, to state that every effective computable function system is equivalent any of  those three. While it can not be formally proven, it has a near-universal acceptance to date. Any computing system that can replicate, and thus is equivalent, to either Turing Machines Calculus or $\lambda$-Calculus is said to be \emph{Turing Complete}.\\
+The Church-Turing thesis is also formulated in a philosophical setting, to state that every effectively computable function system is equivalent to any of those three. While it cannot be formally proven, it has had near-universal acceptance to date. Any computing system that can replicate, and thus is equivalent to, either Turing machines or the $\lambda$-calculus is said to be \emph{Turing complete}.
 
-Nonetheless, after the formalization of the solution of this problem there were a last problem that was not adverted: the finiteness of time. SAT is the problem that has as input a propositional logic formula and deduces whether it is satisfiable. This problem is NP-complete, quite famously the firs of these problems\cite{cook1971complexity}. If we consider the analogous problem for first order algebra, we have an even more complex P-space-complete problem, being almost intractable in worst cases to this date. As a happy consequence for us, much work is left to be done in this area \cite{cook2006p}. 
+Nonetheless, after the formalization of the solution of this problem, there was a last problem that went unnoticed: the finiteness of time. SAT is the problem that has as input a propositional logic formula and decides whether it is satisfiable. This problem is NP-complete, quite famously the first of these problems~\cite{cook1971complexity}. If we consider the analogous problem for quantified Boolean formulas, we have an even more complex PSPACE-complete problem, being almost intractable in worst cases to this date. As a happy consequence for us, much work is left to be done in this area \cite{cook2006p}. 
 
